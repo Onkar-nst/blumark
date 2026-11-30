@@ -23,6 +23,7 @@ export async function submitLead(_prev: LeadState, form: FormData): Promise<Lead
     company: clean(form.get("company"), 150),
     interest: clean(form.get("interest"), 60),
     source: clean(form.get("source"), 80),
+    message: clean(form.get("message"), 2000),
   };
 
   if (values.name.length < 2) return { ok: false, error: "Please enter your name.", values };

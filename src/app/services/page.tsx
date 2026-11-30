@@ -6,7 +6,7 @@ import { redirect } from "next/navigation";
 import { isCategoryId, products } from "@/data/products";
 
 export const metadata: Metadata = {
-  title: "Products & Services",
+  title: "Products",
   description:
     "Pallet trucks, manual & electric stackers, order pickers and scissor type work platforms from Blumark Industries.",
 };
@@ -25,7 +25,7 @@ export default function ServicesPage({ searchParams }: PageProps<"/services">) {
   return (
     <>
       <PageHero
-        label="Products & Services"
+        label="Products"
         title={<>Our <span className="text-brand">products</span></>}
         text="Sales, rental and service. Pick a category to see the models we offer, open any machine for photos and full specifications, or ask us for a quote."
       />

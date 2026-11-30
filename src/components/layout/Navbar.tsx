@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Menu, Phone, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import Logo from "@/components/ui/Logo";
-import { navLinks, site } from "@/data/site";
+import { navLinks } from "@/data/site";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -44,12 +44,6 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a
-            href={site.phoneHref}
-            className="hidden items-center gap-2 px-3 text-[14px] font-medium text-ink/80 hover:text-ink xl:flex"
-          >
-            <Phone className="size-4" /> {site.phone}
-          </a>
           <Link href="/contact" className="btn-dark hidden !px-5 !py-2.5 !text-[14px] sm:inline-flex">
             Get a quote
           </Link>
@@ -81,9 +75,6 @@ export default function Navbar() {
             ))}
             <div className="mt-4 grid gap-2 pb-2">
               <Link href="/contact" className="btn-dark">Get a quote</Link>
-              <a href={site.phoneHref} className="btn-outline">
-                <Phone className="size-4" /> {site.phone}
-              </a>
             </div>
           </nav>
         </div>

@@ -2,21 +2,23 @@ import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 
 /*
- * A stylised Blumark lithium-ion forklift doing a put-away job, built from simple
- * shapes (no model files to download).
+ * A Blumark BLU-FE30 lithium-ion forklift doing a put-away job, built from simple
+ * shapes (no model files to download). Every carton carries the BLUMARK logo.
  *
  * World units are metres. x runs left → right, y is up, z points at the camera.
  * The forklift always faces +x, so the forks point at the racking on the right.
  */
 
 const COLORS = {
-  body: "#f2a516", // BLU-FE30 orange-yellow
-  chassis: "#2a2d34",
+  body: "#f78a10", // BLU-FE30 orange, sampled from the product photos
+  cover: "#252d34", // black top cover over the battery
   black: "#16181c",
-  mast: "#1f2228",
-  steel: "#8b929c",
-  tyre: "#141414",
-  hub: "#b8bec7",
+  mast: "#15181c",
+  steel: "#9aa1ab",
+  tyre: "#1a1d21",
+  rimFront: "#2e3b45",
+  rimRear: "#1d2226",
+  hub: "#c5cad1",
   wood: "#c08a4f",
   rackUpright: "#31479e", // Blumark blue
   rackBeam: "#ef6c22",
@@ -64,40 +66,108 @@ function decal(tex: THREE.Texture, w: number, h: number) {
 
 /* ---------- parts ---------- */
 
-function wheel(radius: number, width: number) {
+function wheel(radius: number, width: number, front: boolean) {
   const g = new THREE.Group();
-  const tyre = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, width, 28).rotateX(Math.PI / 2), mat(COLORS.tyre, { roughness: 0.9 }));
-  const hub = new THREE.Mesh(
-    new THREE.CylinderGeometry(radius * 0.55, radius * 0.55, width + 0.02, 18).rotateX(Math.PI / 2),
-    mat(COLORS.hub, { metalness: 0.4, roughness: 0.4 }),
-  );
+  // Solid tyre with rounded shoulders, turned on a lathe around its axle
+  const c = width * 0.28;
+  const ri = radius * 0.6;
+  const prof: THREE.Vector2[] = [new THREE.Vector2(ri, -width / 2)];
+  for (let i = 0; i <= 6; i++) {
+    const a = -Math.PI / 2 + (i / 6) * (Math.PI / 2);
+    prof.push(new THREE.Vector2(radius - c + Math.cos(a) * c, -width / 2 + c + Math.sin(a) * c));
+  }
+  for (let i = 0; i <= 6; i++) {
+    const a = (i / 6) * (Math.PI / 2);
+    prof.push(new THREE.Vector2(radius - c + Math.cos(a) * c, width / 2 - c + Math.sin(a) * c));
+  }
+  prof.push(new THREE.Vector2(ri, width / 2));
+  const tyre = new THREE.Mesh(new THREE.LatheGeometry(prof, 40).rotateX(Math.PI / 2), mat(COLORS.tyre, { roughness: 0.92 }));
+
+  // Rim: slate steel at the front, black at the back, with a silver hub and bolt ring
+  const rimMat = mat(front ? COLORS.rimFront : COLORS.rimRear, { metalness: 0.35, roughness: 0.45 });
+  const silver = mat(COLORS.hub, { metalness: 0.7, roughness: 0.3 });
+  const rim = new THREE.Mesh(new THREE.CylinderGeometry(ri, ri, width * 0.86, 28).rotateX(Math.PI / 2), rimMat);
+  const lip = new THREE.Mesh(new THREE.TorusGeometry(ri * 0.97, radius * 0.035, 8, 32), rimMat);
+  const hub = new THREE.Mesh(new THREE.CylinderGeometry(ri * 0.36, ri * 0.42, width * 0.96, 16).rotateX(Math.PI / 2), silver);
+  lip.position.z = width * 0.43;
+  g.add(tyre, rim, lip, hub);
   // Bolts make the rotation visible
-  const boltMat = mat(COLORS.black);
-  for (let i = 0; i < 5; i++) {
-    const a = (i / 5) * Math.PI * 2;
-    const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, width + 0.04, 8).rotateX(Math.PI / 2), boltMat);
-    bolt.position.set(Math.cos(a) * radius * 0.32, Math.sin(a) * radius * 0.32, 0);
+  const n = front ? 8 : 6;
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2;
+    const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, width + 0.02, 8).rotateX(Math.PI / 2), silver);
+    bolt.position.set(Math.cos(a) * ri * 0.62, Math.sin(a) * ri * 0.62, 0);
     g.add(bolt);
   }
-  g.add(tyre, hub);
   return g;
 }
 
-function cardboardTexture() {
-  return canvasTexture(128, 128, (g) => {
-    g.fillStyle = "#c99a61";
-    g.fillRect(0, 0, 128, 128);
-    g.fillStyle = "rgba(110,72,36,0.22)";
-    g.fillRect(56, 0, 18, 128); // packing tape
-    g.fillStyle = "#f4f0e6";
-    g.fillRect(14, 84, 34, 26); // shipping label
-    g.fillStyle = "#8a6a45";
-    for (let i = 0; i < 3; i++) g.fillRect(18, 89 + i * 6, 26 - i * 6, 2);
-    g.strokeStyle = "rgba(90,60,30,0.35)";
-    g.lineWidth = 3;
-    g.strokeRect(1, 1, 126, 126);
+/** Loads the Blumark wordmark once, for the cartons and the mast. */
+let logoPromise: Promise<HTMLImageElement | null> | null = null;
+function loadLogo() {
+  logoPromise ??= new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = "/images/site/blumark-logo.png";
   });
+  return logoPromise;
 }
+
+/** Cardboard with tape, a shipping label and the BLUMARK logo printed on it. */
+function cardboardTexture(pending: Promise<unknown>[]) {
+  const S = 512;
+  const paint = (g: CanvasRenderingContext2D, logo: HTMLImageElement | null) => {
+    g.fillStyle = "#cc9c62";
+    g.fillRect(0, 0, S, S);
+    g.fillStyle = "rgba(110,72,36,0.2)";
+    g.fillRect(S / 2 - 34, 0, 68, 92); // tape over the top flaps
+    g.fillRect(S / 2 - 34, S - 60, 68, 60);
+    g.fillStyle = "#f4f0e6";
+    g.fillRect(40, 360, 120, 84); // shipping label
+    g.fillStyle = "#8a6a45";
+    for (let i = 0; i < 4; i++) g.fillRect(54, 376 + i * 16, 92 - i * 16, 6);
+    // "This way up" arrows
+    g.fillStyle = "rgba(34,53,90,0.75)";
+    for (const x of [372, 420]) {
+      g.beginPath();
+      g.moveTo(x, 362);
+      g.lineTo(x + 18, 392);
+      g.lineTo(x + 7, 392);
+      g.lineTo(x + 7, 430);
+      g.lineTo(x - 7, 430);
+      g.lineTo(x - 7, 392);
+      g.lineTo(x - 18, 392);
+      g.closePath();
+      g.fill();
+    }
+    if (logo) {
+      const w = S * 0.84;
+      const h = (w * logo.height) / logo.width;
+      g.globalAlpha = 0.95;
+      g.drawImage(logo, (S - w) / 2, 168, w, h);
+      g.globalAlpha = 1;
+    }
+    g.strokeStyle = "rgba(90,60,30,0.35)";
+    g.lineWidth = 8;
+    g.strokeRect(4, 4, S - 8, S - 8);
+  };
+  const c = document.createElement("canvas");
+  c.width = c.height = S;
+  const ctx = c.getContext("2d")!;
+  paint(ctx, null);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 8;
+  pending.push(
+    loadLogo().then((logo) => {
+      paint(ctx, logo);
+      t.needsUpdate = true;
+    }),
+  );
+  return t;
+}
+
 
 /** A wooden pallet with two layers of cartons. Origin is the bottom centre. */
 function loadedPallet(cardboard: THREE.Texture, seed = 1) {
@@ -121,98 +191,253 @@ function loadedPallet(cardboard: THREE.Texture, seed = 1) {
   return g;
 }
 
-function forklift(fontFamily: string) {
+/** A tube through `pts` (x, y pairs at depth z) with rounded corners, like bent steel posts. */
+function bentTube(pts: [number, number][], radii: number[], z: number, r: number, m: THREE.Material) {
+  const v = pts.map(([x, y]) => new THREE.Vector3(x, y, z));
+  const path = new THREE.CurvePath<THREE.Vector3>();
+  let from = v[0];
+  for (let i = 1; i < v.length - 1; i++) {
+    const rc = radii[i - 1];
+    const a = v[i].clone().add(v[i - 1].clone().sub(v[i]).setLength(rc));
+    const b = v[i].clone().add(v[i + 1].clone().sub(v[i]).setLength(rc));
+    path.add(new THREE.LineCurve3(from, a));
+    path.add(new THREE.QuadraticBezierCurve3(a, v[i], b));
+    from = b;
+  }
+  path.add(new THREE.LineCurve3(from, v[v.length - 1]));
+  return new THREE.Mesh(new THREE.TubeGeometry(path, 120, r, 10, false), m);
+}
+
+/** A cylinder running from a to b. */
+function rod(a: THREE.Vector3, b: THREE.Vector3, r: number, m: THREE.Material) {
+  const d = b.clone().sub(a);
+  const mesh = new THREE.Mesh(new THREE.CylinderGeometry(r, r, d.length(), 12), m);
+  mesh.position.copy(a).add(b).multiplyScalar(0.5);
+  mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
+  return mesh;
+}
+
+/*
+ * The BLU-FE30, proportioned from the product photos: a long orange body with a black top
+ * cover, an orange dash cowl, bent black overhead-guard posts, a black mast with the BLUMARK
+ * wordmark, and the black "///BLU-FE30 · LITHIUM ION" side graphic. The mast, carriage and
+ * forks keep the same positions as before so the job timeline still lines up.
+ */
+function forklift(fontFamily: string, pending: Promise<unknown>[]) {
   const root = new THREE.Group();
-  const body = mat(COLORS.body, { roughness: 0.45, metalness: 0.1 });
-  const chassis = mat(COLORS.chassis);
-  const black = mat(COLORS.black, { roughness: 0.5 });
-  const mastMat = mat(COLORS.mast, { roughness: 0.5, metalness: 0.3 });
+  const body = mat(COLORS.body, { roughness: 0.38, metalness: 0.08 });
+  const black = mat(COLORS.black, { roughness: 0.55 });
+  const cover = mat(COLORS.cover, { roughness: 0.6 });
+  const guardMat = mat(COLORS.black, { roughness: 0.4, metalness: 0.25 });
+  const mastMat = mat(COLORS.mast, { roughness: 0.45, metalness: 0.35 });
+  const chrome = mat(COLORS.steel, { metalness: 0.85, roughness: 0.2 });
 
-  // Chassis, battery hood, dash and counterweight
-  root.add(at(box(1.95, 0.32, 1.0, chassis, 0.04), -0.2, 0.34, 0));
-  root.add(at(box(1.15, 0.42, 1.02, body, 0.06), -0.1, 0.71, 0));
-  root.add(at(box(0.36, 0.56, 0.9, body, 0.06), 0.6, 0.78, 0));
-  root.add(at(box(0.6, 0.95, 1.06, body, 0.12), -0.95, 0.62, 0));
-  root.add(at(box(0.62, 0.07, 1.08, chassis, 0.03), -0.95, 1.1, 0));
+  // Underframe that hides the gaps between the wheels
+  root.add(at(box(2.1, 0.22, 0.84, black, 0.03), -0.55, 0.26, 0));
+  // Rear body (battery and counterweight) with its black top cover
+  root.add(at(box(1.6, 0.9, 1.1, body, 0.11), -1.0, 0.61, 0));
+  root.add(at(box(1.54, 0.08, 1.06, cover, 0.035), -0.99, 1.08, 0));
+  // Black rear bumper
+  root.add(at(box(0.24, 0.32, 1.02, black, 0.05), -1.72, 0.3, 0));
+  // Front section: operator floor, step and dash cowl
+  root.add(at(box(0.9, 0.5, 0.94, body, 0.06), 0.21, 0.47, 0));
+  root.add(at(box(0.42, 0.02, 0.06, chrome), 0.0, 0.5, 0.47));
+  const cowl = at(box(0.17, 0.46, 0.84, body, 0.05), 0.37, 0.93, 0);
+  cowl.rotation.z = 0.28;
+  root.add(cowl);
+  const dash = at(box(0.2, 0.06, 0.78, black, 0.02), 0.3, 1.16, 0);
+  dash.rotation.z = 0.28;
+  root.add(dash);
 
-  // Side graphics, like the BLU-FE30 livery
-  const brand = canvasTexture(512, 160, (g) => {
-    g.fillStyle = "#16181c";
-    g.font = `800 118px ${fontFamily}`;
-    g.textBaseline = "middle";
-    g.fillText("BLUMARK", 14, 86);
-  });
-  const band = canvasTexture(640, 120, (g) => {
-    g.fillStyle = "#16181c";
-    g.beginPath();
-    g.moveTo(40, 0);
-    g.lineTo(640, 0);
-    g.lineTo(600, 120);
-    g.lineTo(0, 120);
-    g.closePath();
-    g.fill();
-    g.fillStyle = "#ffffff";
-    g.font = `italic 800 74px ${fontFamily}`;
-    g.textBaseline = "middle";
-    g.fillText("BLU-FE30", 70, 64);
-    g.fillStyle = "#f2a516";
-    g.fillText("///", 420, 64);
-  });
-  for (const side of [1, -1]) {
-    const b = at(decal(brand, 0.52, 0.16), -0.95, 0.78, side * 0.535);
-    const s = at(decal(band, 0.86, 0.16), -0.08, 0.64, side * 0.516);
-    if (side < 0) b.rotation.y = s.rotation.y = Math.PI;
-    root.add(b, s);
+  // Steering column and wheel
+  root.add(rod(new THREE.Vector3(0.28, 1.14, 0.05), new THREE.Vector3(0.13, 1.42, 0.05), 0.035, black));
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.02, 10, 32), black);
+  ring.position.set(0.12, 1.44, 0.05);
+  ring.rotation.set(Math.PI / 2, 0.5, 0);
+  root.add(ring);
+  // Hydraulic control levers and their housing
+  root.add(at(box(0.16, 0.24, 0.16, black, 0.03), -0.12, 0.86, 0.28));
+  for (let i = 0; i < 2; i++) {
+    root.add(rod(new THREE.Vector3(-0.1 + i * 0.05, 0.98, 0.26), new THREE.Vector3(-0.12 + i * 0.05, 1.28, 0.26), 0.01, black));
+    root.add(at(new THREE.Mesh(new THREE.SphereGeometry(0.025, 10, 8), black), -0.12 + i * 0.05, 1.29, 0.26));
   }
 
-  // Wheels (kept so the animation can spin them)
+  // Seat
+  const seatMat = mat("#24272c", { roughness: 0.7 });
+  root.add(at(box(0.48, 0.12, 0.52, seatMat, 0.05), -0.5, 1.18, 0));
+  const back = at(box(0.12, 0.48, 0.5, seatMat, 0.05), -0.78, 1.46, 0);
+  back.rotation.z = -0.14;
+  root.add(back);
+
+  // Overhead guard: bent posts, a flat roof with slats, beacon, work light and mirror
+  for (const z of [0.48, -0.48]) {
+    root.add(
+      bentTube(
+        [
+          [0.3, 0.95],
+          [0.05, 2.18],
+          [-1.17, 2.18],
+          [-1.17, 1.1],
+        ],
+        [0.08, 0.2],
+        z,
+        0.042,
+        guardMat,
+      ),
+    );
+  }
+  root.add(at(box(0.08, 0.06, 1.0, guardMat, 0.02), 0.02, 2.18, 0));
+  root.add(at(box(0.08, 0.06, 1.0, guardMat, 0.02), -1.08, 2.18, 0));
+  for (let i = 0; i < 6; i++) root.add(at(box(0.05, 0.03, 0.94, guardMat), -0.12 - i * 0.17, 2.2, 0));
+  const beaconMat = new THREE.MeshStandardMaterial({ color: "#ff2a2a", emissive: "#ff1a1a", emissiveIntensity: 1.5 });
+  root.add(at(new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, 0.04, 14), black), -1.05, 2.23, 0.3));
+  root.add(at(new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.05, 0.11, 14), beaconMat), -1.05, 2.3, 0.3));
+  const amber = new THREE.MeshStandardMaterial({ color: "#ff9a1a", emissive: "#ff7a00", emissiveIntensity: 0.6 });
+  root.add(at(box(0.05, 0.06, 0.05, amber, 0.01), 0.13, 1.95, 0.53));
+  root.add(at(box(0.05, 0.08, 0.06, mat("#d9dde2", { metalness: 0.4, roughness: 0.3 }), 0.01), 0.2, 1.55, 0.53));
+  root.add(at(box(0.02, 0.1, 0.12, mat("#3a3f46", { metalness: 0.6, roughness: 0.25 }), 0.01), 0.07, 2.02, 0.6));
+
+  // Side graphics, as on the BLU-FE30: a black wedge, the angled "///BLU-FE30" band with a
+  // halftone tail, and a "LITHIUM ION" tag. The near side reads ///BLU-FE30, the far side BLU-FE30///.
+  const livery = (near: boolean) =>
+    canvasTexture(1280, 270, (g) => {
+      const W = 1280;
+      const flip = (x: number) => (near ? x : W - x);
+      const poly = (pts: [number, number][]) => {
+        g.beginPath();
+        pts.forEach(([x, y], i) => (i ? g.lineTo(flip(x), y) : g.moveTo(flip(x), y)));
+        g.closePath();
+        g.fill();
+      };
+      g.fillStyle = "#121417";
+      // Wedge just behind the cowl (front end = right on the near side)
+      poly([
+        [1080, 70],
+        [1280, 70],
+        [1280, 230],
+        [1150, 230],
+      ]);
+      // Band
+      poly([
+        [250, 70],
+        [1060, 70],
+        [1020, 200],
+        [250, 200],
+      ]);
+      // Halftone tail fading towards the rear
+      for (let i = 0; i < 14; i++)
+        for (let j = 0; j < 5; j++) {
+          const r = 9 * (1 - i / 14);
+          g.beginPath();
+          g.arc(flip(240 - i * 17), 84 + j * 27, r, 0, Math.PI * 2);
+          g.fill();
+        }
+      // Lithium-ion tag under the band
+      poly([
+        [430, 212],
+        [860, 212],
+        [850, 262],
+        [430, 262],
+      ]);
+      g.textBaseline = "middle";
+      g.textAlign = "center";
+      g.fillStyle = "#ffffff";
+      g.font = `600 34px ${fontFamily}`;
+      g.fillText("LITHIUM ION", flip(645), 238);
+      g.font = `italic 800 104px ${fontFamily}`;
+      g.fillText("BLU-FE30", flip(near ? 700 : 600), 140);
+      g.fillStyle = COLORS.body;
+      g.fillText("///", flip(near ? 380 : 940), 140);
+    });
+  const stripe = canvasTexture(16, 16, (g) => {
+    g.fillStyle = "#121417";
+    g.fillRect(0, 0, 16, 16);
+  });
+  const vents = canvasTexture(256, 96, (g) => {
+    g.fillStyle = "#121417";
+    for (let i = 0; i < 6; i++) {
+      g.beginPath();
+      g.moveTo(20 + i * 38, 86);
+      g.lineTo(38 + i * 38, 10);
+      g.lineTo(50 + i * 38, 10);
+      g.lineTo(32 + i * 38, 86);
+      g.closePath();
+      g.fill();
+    }
+  });
+  // Dark wheel arch around the rear wheel (clipped to the body)
+  const arch = canvasTexture(256, 256, (g) => {
+    g.fillStyle = "#121417";
+    g.beginPath();
+    g.rect(0, 0, 256, 166);
+    g.clip();
+    g.beginPath();
+    g.arc(128, 128, 124, 0, Math.PI * 2);
+    g.fill();
+  });
+  for (const side of [1, -1]) {
+    const parts = [
+      at(decal(livery(side > 0), 1.25, 0.264), -0.82, 0.73, side * 0.553),
+      at(decal(stripe, 0.62, 0.1), -0.6, 0.34, side * 0.553),
+      at(decal(stripe, 0.4, 0.1), 0.02, 0.34, side * 0.473),
+      at(decal(vents, 0.3, 0.11), 0.1, 0.62, side * 0.473),
+      at(decal(arch, 0.8, 0.8), -1.38, 0.3, side * 0.552),
+    ];
+    for (const p of parts) {
+      if (side < 0) p.rotation.y = Math.PI;
+      root.add(p);
+    }
+  }
+
+  // Wheels (kept so the animation can spin them): big front drive wheels, smaller rear steer wheels
   const wheels: { mesh: THREE.Group; r: number }[] = [];
-  for (const z of [0.5, -0.5]) {
-    const w = at(wheel(0.33, 0.26), 0.55, 0.33, z);
-    wheels.push({ mesh: w, r: 0.33 });
+  for (const z of [0.52, -0.52]) {
+    const w = at(wheel(0.355, 0.27, true), 0.55, 0.355, z);
+    wheels.push({ mesh: w, r: 0.355 });
     root.add(w);
   }
   for (const z of [0.47, -0.47]) {
-    const w = at(wheel(0.28, 0.24), -0.78, 0.28, z);
-    wheels.push({ mesh: w, r: 0.28 });
+    const w = at(wheel(0.3, 0.23, false), -1.38, 0.3, z);
+    wheels.push({ mesh: w, r: 0.3 });
     root.add(w);
   }
-
-  // Seat and steering
-  root.add(at(box(0.44, 0.12, 0.52, black, 0.05), -0.3, 0.98, 0));
-  const back = at(box(0.12, 0.46, 0.52, black, 0.05), -0.53, 1.22, 0);
-  back.rotation.z = -0.15;
-  root.add(back);
-  const steer = new THREE.Group();
-  steer.position.set(0.5, 1.04, 0);
-  steer.rotation.z = 0.55;
-  steer.add(at(new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.42, 10), black), 0, 0.21, 0));
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.022, 10, 28), black);
-  ring.rotation.x = Math.PI / 2;
-  ring.position.y = 0.42;
-  steer.add(ring);
-  root.add(steer);
-
-  // Overhead guard
-  for (const x of [0.52, -0.86])
-    for (const z of [0.46, -0.46]) root.add(at(box(0.07, 1.25, 0.07, black), x, 1.575, z));
-  for (const z of [0.46, -0.46]) root.add(at(box(1.45, 0.07, 0.07, black), -0.17, 2.2, z));
-  for (const x of [0.52, -0.86]) root.add(at(box(0.07, 0.07, 0.99, black), x, 2.2, 0));
-  for (let i = 1; i < 6; i++) root.add(at(box(0.04, 0.04, 0.92, black), 0.52 - i * (1.38 / 6), 2.21, 0));
-
-  // Warning beacon
-  const beaconMat = new THREE.MeshStandardMaterial({ color: "#ff6a1a", emissive: "#ff5a00", emissiveIntensity: 1.5 });
-  root.add(at(new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, 0.05, 14), black), -0.76, 2.26, 0.3));
-  root.add(at(new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.05, 0.1, 14), beaconMat), -0.76, 2.33, 0.3));
 
   // Mast: the outer channels are fixed; the inner channels rise once the carriage runs out of free lift
   root.add(at(box(0.09, 2.15, 0.1, mastMat), 0.86, 1.2, 0.33));
   root.add(at(box(0.09, 2.15, 0.1, mastMat), 0.86, 1.2, -0.33));
   root.add(at(box(0.09, 0.1, 0.76, mastMat), 0.86, 2.22, 0));
   root.add(at(box(0.09, 0.1, 0.76, mastMat), 0.86, 0.36, 0));
-  root.add(
-    at(new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 1.9, 12), mat(COLORS.steel, { metalness: 0.7, roughness: 0.3 })), 0.83, 1.12, 0),
+  root.add(at(new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 1.9, 12), chrome), 0.83, 1.12, 0));
+  // Tilt cylinders from the body to the mast
+  for (const z of [0.36, -0.36]) {
+    root.add(rod(new THREE.Vector3(0.42, 0.84, z), new THREE.Vector3(0.66, 0.86, z), 0.045, black));
+    root.add(rod(new THREE.Vector3(0.62, 0.86, z), new THREE.Vector3(0.84, 0.88, z), 0.022, chrome));
+  }
+  // BLUMARK on the mast, in the company wordmark, reading top to bottom
+  const mastLogoCanvas = document.createElement("canvas");
+  mastLogoCanvas.width = 1200;
+  mastLogoCanvas.height = 190;
+  const mastLogo = new THREE.CanvasTexture(mastLogoCanvas);
+  mastLogo.colorSpace = THREE.SRGBColorSpace;
+  mastLogo.anisotropy = 8;
+  pending.push(
+    loadLogo().then((logo) => {
+      const g = mastLogoCanvas.getContext("2d")!;
+      if (logo) g.drawImage(logo, 0, 3, 1200, 176, 0, 4, 1200, 176);
+      g.globalCompositeOperation = "source-in";
+      g.fillStyle = "#ffffff";
+      g.fillRect(0, 0, 1200, 190);
+      g.globalCompositeOperation = "source-over";
+      g.fillStyle = COLORS.body;
+      g.fillRect(0, 184, 1200, 6);
+      mastLogo.needsUpdate = true;
+    }),
   );
+  for (const side of [1, -1]) {
+    const d = at(decal(mastLogo, 0.5, 0.079), 0.86, 1.45, side * 0.382);
+    d.rotation.set(0, side > 0 ? 0 : Math.PI, side > 0 ? -Math.PI / 2 : Math.PI / 2);
+    root.add(d);
+  }
 
   const inner = new THREE.Group();
   inner.add(at(box(0.07, 2.0, 0.08, mastMat), 0.93, 1.15, 0.25));
@@ -225,6 +450,7 @@ function forklift(fontFamily: string) {
   carriage.add(at(box(0.06, 0.3, 0.86, black), 1.0, 0.2, 0));
   for (let i = 0; i < 5; i++) carriage.add(at(box(0.03, 0.75, 0.03, black), 1.0, 0.72, -0.36 + i * 0.18));
   carriage.add(at(box(0.04, 0.04, 0.86, black), 1.0, 1.08, 0));
+  carriage.add(at(box(0.04, 0.04, 0.86, black), 1.0, 0.72, 0));
   const forkMat = mat("#2b2e33", { metalness: 0.5, roughness: 0.4 });
   for (const z of [0.22, -0.22]) {
     carriage.add(at(box(0.06, 0.45, 0.11, forkMat), 1.06, 0.225, z));
@@ -387,12 +613,14 @@ export function buildScene(fontFamily: string) {
   scene.add(floor);
   scene.add(floorMarkings());
 
-  const cardboard = cardboardTexture();
+  // Logo textures load in the background; `ready` resolves once they are painted
+  const pending: Promise<unknown>[] = [];
+  const cardboard = cardboardTexture(pending);
   scene.add(rack(cardboard));
   const pallet = loadedPallet(cardboard, 3);
   scene.add(pallet);
 
-  const truck = forklift(fontFamily);
+  const truck = forklift(fontFamily, pending);
   scene.add(truck.root);
 
   scene.traverse((o) => {
@@ -435,5 +663,7 @@ export function buildScene(fontFamily: string) {
     });
   }
 
-  return { scene, apply, dispose };
+  const ready = Promise.all(pending).then(() => undefined);
+
+  return { scene, apply, dispose, ready };
 }

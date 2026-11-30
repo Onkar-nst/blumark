@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Download, Phone } from "lucide-react";
+import { ArrowRight, Phone, Wrench } from "lucide-react";
 import { site, whatsappLink } from "@/data/site";
 import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 
@@ -48,26 +47,31 @@ export default function CtaBand({
         </div>
         )}
 
-        {/* Catalogue */}
-        <Link href="/catalogue" className="group relative flex overflow-hidden rounded-lg bg-signal p-6 sm:p-8">
-          <div className="relative z-10 flex max-w-[60%] flex-col">
-            <p className="text-xs font-semibold tracking-[0.16em] text-ink/60 uppercase">Company catalogue</p>
-            <h3 className="mt-3 font-display text-4xl leading-[0.95] font-bold text-ink uppercase">
-              Every machine, every spec.
-            </h3>
-            <p className="mt-2 text-sm text-ink/70">21 pages · PDF</p>
-            <span className="btn-dark mt-auto self-start !px-4 !py-2.5 !text-sm">
-              <Download className="size-4" /> Get the catalogue
+        {/* Service & support */}
+        <Link href="/service-support" className="group relative flex flex-col overflow-hidden rounded-lg bg-signal p-6 pb-10 sm:p-8 sm:pb-12">
+          <Wrench
+            aria-hidden
+            className="pointer-events-none absolute -right-6 -bottom-6 size-44 text-ink/[0.07] transition-transform duration-500 group-hover:-rotate-12"
+            strokeWidth={1.5}
+          />
+          <p className="text-xs font-semibold tracking-[0.16em] text-ink/60 uppercase">Service & support</p>
+          <h3 className="mt-3 font-display text-4xl leading-[0.95] font-bold text-ink uppercase">
+            Keep your equipment running.
+          </h3>
+          <ul className="mt-4 space-y-1.5 text-sm font-medium text-ink/80">
+            {["Annual Maintenance Contract (AMC)", "Comprehensive Maintenance Contract (CMC)", "Fleet Management"].map((s) => (
+              <li key={s} className="flex items-center gap-2">
+                <span className="size-1.5 rounded-full bg-ink" aria-hidden />
+                {s}
+              </li>
+            ))}
+          </ul>
+          {/* Pinned to the bottom with the same padding and size as the quote buttons on the left, so they line up */}
+          <div className="mt-6 flex flex-1 items-end">
+            <span className="btn-dark !px-6 !py-3.5">
+              Explore service plans
+              <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
             </span>
-          </div>
-          <div className="absolute top-6 -right-6 bottom-0 w-[48%] rotate-3 transition-transform duration-500 group-hover:rotate-0">
-            <Image
-              src="/brochures/catalogue-cover.jpg"
-              alt=""
-              fill
-              sizes="240px"
-              className="rounded-md object-cover object-left shadow-2xl"
-            />
           </div>
         </Link>
       </div>

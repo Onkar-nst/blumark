@@ -12,6 +12,8 @@ const nextConfig: NextConfig = {
       { source: "/stacker", destination: to("stackers"), permanent: true },
       { source: "/lift-tables-and-access-lift", destination: to("order-pickers"), permanent: true },
       { source: "/scissor-type-platform", destination: to("scissor-platforms"), permanent: true },
+      // The catalogue page was retired; send old links to the product range
+      { source: "/catalogue", destination: "/services", permanent: true },
     ];
   },
   turbopack: {

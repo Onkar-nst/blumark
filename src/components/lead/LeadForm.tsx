@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { ArrowRight, CheckCircle2, Lock } from "lucide-react";
+import { ArrowRight, CheckCircle2, Lock, MessageSquare } from "lucide-react";
 import { submitLead, type LeadState } from "@/app/actions/lead";
 import { interests } from "@/data/leads";
 
@@ -17,6 +17,7 @@ export default function LeadForm({
   pendingText = "Unlocking…",
   doneText,
   dark = false,
+  enquiry = false,
   className = "",
 }: {
   /** Where the form was filled, e.g. "blu-fe30" or "catalogue". */
@@ -28,6 +29,8 @@ export default function LeadForm({
   /** If set, shown in place of the form once it has been sent. */
   doneText?: string;
   dark?: boolean;
+  /** A plain enquiry (adds a message box) rather than a form that unlocks downloads. */
+  enquiry?: boolean;
   className?: string;
 }) {
   const [state, action, pending] = useActionState<LeadState, FormData>(submitLead, { ok: false });
@@ -47,7 +50,15 @@ export default function LeadForm({
   return (
     <form action={action} className={box}>
       <p className="flex items-center gap-2 text-sm font-medium text-ink/60">
-        <Lock className="size-4" /> Free · takes 20 seconds
+        {enquiry ? (
+          <>
+            <MessageSquare className="size-4" /> Product enquiry
+          </>
+        ) : (
+          <>
+            <Lock className="size-4" /> Free · takes 20 seconds
+          </>
+        )}
       </p>
       <h3 className="mt-2 font-display text-3xl leading-none font-bold text-ink uppercase">{title}</h3>
       <p className="mt-2 text-sm leading-relaxed text-muted">{text}</p>
@@ -79,6 +90,19 @@ export default function LeadForm({
             ))}
           </select>
         </div>
+        {enquiry && (
+          <div className="sm:col-span-2">
+            <label htmlFor={`${source}-message`} className={label}>Message</label>
+            <textarea
+              id={`${source}-message`}
+              name="message"
+              rows={4}
+              defaultValue={v.message}
+              placeholder="Quantity, capacity, lift height, delivery location…"
+              className={`${field} resize-y`}
+            />
+          </div>
+        )}
       </div>
 
       {state.error && (

@@ -2,12 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight, Check, ChevronRight, Download, Phone, Ruler, ShieldCheck, Truck } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, ChevronRight, Phone, Ruler, ShieldCheck, Truck } from "lucide-react";
 import Gallery from "@/components/product/Gallery";
 import ProductCard from "@/components/services/ProductCard";
 import SectionHeading from "@/components/ui/SectionHeading";
 import CtaBand from "@/components/ui/CtaBand";
-import Brochure from "@/components/lead/Brochure";
 import ProductEnquiry from "@/components/product/ProductEnquiry";
 import { categories, products, productsBy } from "@/data/products";
 import { site, whatsappLink } from "@/data/site";
@@ -186,18 +185,6 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
         </div>
       </section>
 
-      {/* Brochure: first pages public, the rest after the enquiry form */}
-      {p.brochure && (
-        <section id="brochure" className="scroll-mt-24 border-t border-line py-8 sm:py-12">
-          <div className="container-x">
-            <SectionHeading eyebrow="Brochure" title={`${p.model ?? p.name} brochure.`} />
-            <div className="mt-8">
-              <Brochure brochure={p.brochure} />
-            </div>
-          </div>
-        </section>
-      )}
-
       {/* Technical parameter pages from the company catalogue */}
       {p.sheets && p.sheets.length > 0 && (
         <section id="technical" className="scroll-mt-24 border-t border-line py-8 sm:py-12">
@@ -208,9 +195,6 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
                 title="Full spec sheet."
                 text="Every model in this range, with dimensions and mast options. Click a sheet to open it full size."
               />
-              <Link href="/catalogue" className="btn-outline shrink-0">
-                <Download className="size-4" /> Full catalogue
-              </Link>
             </div>
             <div className={`mt-8 grid gap-4 ${p.sheets.length > 1 ? "lg:grid-cols-2" : ""}`}>
               {p.sheets.map((sh) => (
@@ -243,11 +227,6 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
         </section>
       )}
 
-      {/* Enquiry form on the left, company catalogue on the right */}
-      <CtaBand>
-        <ProductEnquiry product={p} />
-      </CtaBand>
-
       {/* Related */}
       {related.length > 0 && (
         <section className="border-t border-line bg-white py-8 sm:py-12">
@@ -267,6 +246,12 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
         </section>
       )}
 
+      {/* Enquiry form on the left, service & support on the right */}
+      <div className="border-t border-line">
+        <CtaBand>
+          <ProductEnquiry product={p} />
+        </CtaBand>
+      </div>
     </>
   );
 }

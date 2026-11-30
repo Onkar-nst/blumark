@@ -5,15 +5,14 @@ import NetworkMap from "./NetworkMap";
 // From the "Our network" page of the company catalogue
 export const network = [
   "Maharashtra",
-  "Gujarat",
-  "Goa",
-  "Madhya Pradesh",
-  "Chhattisgarh",
-  "Odisha",
-  "Uttar Pradesh",
-  "Assam",
-  "Hyderabad",
   "Bengaluru",
+  "Gujarat",
+  "Odisha",
+  "Madhya Pradesh",
+  "Goa",
+  "Uttar Pradesh",
+  "Hyderabad",
+  "Chhattisgarh",
 ];
 
 const promises = [
@@ -26,7 +25,7 @@ export default function Network() {
   return (
     <section className="container-x py-8 sm:py-12">
       <div className="grid items-center gap-8 overflow-hidden rounded-lg bg-soft lg:grid-cols-[1fr_1.15fr]">
-        <div className="relative aspect-square w-full bg-[#dcdcdc] lg:aspect-auto lg:h-full lg:min-h-[32rem]">
+        <div className="relative aspect-square w-full lg:aspect-auto lg:h-full lg:min-h-[32rem]">
           <NetworkMap />
         </div>
 

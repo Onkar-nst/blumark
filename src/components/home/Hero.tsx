@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Phone } from "lucide-react";
-import { site } from "@/data/site";
+import { ArrowRight } from "lucide-react";
 import ForkliftStage from "./forklift/ForkliftStage";
 
 // Pitch on the left; on the right a Blumark forklift works a put-away job in 3D, in front of a
@@ -44,9 +43,6 @@ export default function Hero() {
               Explore products
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
-            <a href={site.phoneHref} className="btn !bg-white !px-5 !py-3 text-ink ring-1 ring-line hover:!bg-white/85">
-              <Phone className="size-4" /> {site.phone}
-            </a>
           </div>
         </div>
 

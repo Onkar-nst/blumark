@@ -162,8 +162,14 @@ export default function ForkliftScene({ onStep, onFail, className }: Props) {
 
     if (reduce) still();
     else raf = requestAnimationFrame(frame);
+    // The still frame needs one more render once the logo textures have loaded
+    let alive = true;
+    world.ready.then(() => {
+      if (alive && reduce) still();
+    });
 
     return () => {
+      alive = false;
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();
