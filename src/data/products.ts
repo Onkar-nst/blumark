@@ -1,14 +1,10 @@
-export type CategoryId =
-  | "forklifts"
-  | "pallet-trucks"
-  | "stackers"
-  | "order-pickers"
-  | "scissor-platforms";
+export type CategoryId = string;
 
 export type Category = {
   id: CategoryId;
   name: string;
   short: string;
+  tagline?: string;
   description: string;
   features: string[];
   cover: string;
@@ -25,13 +21,15 @@ export type Product = {
   model?: string;
   description: string;
   images: { src: string; caption?: string }[];
-  highlights: [Spec, Spec];
+  highlights: Spec[];
   specs: Spec[];
   features?: string[];
   /** Product shown on the old site without a published spec sheet. */
   onRequest?: boolean;
   /** The first image is a real photo in a scene (fill the frame) rather than a cut-out. */
   photo?: boolean;
+  /** Optional Google Drive / PDF brochure link supplied via Google Sheets. */
+  brochureUrl?: string;
   /** Technical-parameter pages from the company catalogue. */
   sheets?: { src: string; caption: string }[];
   /** Product brochure: `pages` are public, `locked` pages unlock after the enquiry form. */
@@ -52,6 +50,7 @@ export const categories: Category[] = [
     id: "forklifts",
     name: "Forklifts",
     short: "Forklifts",
+    tagline: "Diesel 1.5 to 20 T, lithium-ion 3 to 12 T, plus side loaders.",
     description:
       "Diesel and lithium-ion electric forklifts from 1.5 to 20 tons, plus side loaders for long, heavy and bulky loads.",
     features: [],
@@ -62,6 +61,7 @@ export const categories: Category[] = [
     id: "pallet-trucks",
     name: "Pallet Truck & High Lift",
     short: "Pallet Trucks",
+    tagline: "Hand, electric and high-lift pallet trucks",
     description:
       "Heavy-duty pallet trucks with high lift capabilities designed for superior maneuverability and robust performance.",
     features: ["Heavy-duty build", "Smooth steering", "High load capacity"],
@@ -72,6 +72,7 @@ export const categories: Category[] = [
     id: "stackers",
     name: "Manual & Electric Stacker",
     short: "Stackers",
+    tagline: "Manual, semi-electric and fully electric",
     description:
       "From manual to fully electric solutions, they are designed to improve operator productivity with minimal effort.",
     features: [
@@ -86,6 +87,7 @@ export const categories: Category[] = [
     id: "order-pickers",
     name: "Order Pickers",
     short: "Order Pickers",
+    tagline: "Picking from height, safely",
     description:
       "Ideal for repair bays, inspection lines, and mezzanine-level access, these platforms are built with precision safety features and robust hydraulic performance.",
     features: [
@@ -100,6 +102,7 @@ export const categories: Category[] = [
     id: "scissor-platforms",
     name: "Scissor Type Work Platform",
     short: "Scissor Platforms",
+    tagline: "Stable vertical access for work at height",
     description:
       "Our scissor lifts are built for aerial efficiency, offering stable, vertical elevation for indoor maintenance, inventory handling, and construction tasks.",
     features: [

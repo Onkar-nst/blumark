@@ -19,6 +19,7 @@ export default function Gallery({ product }: { product: Product }) {
           alt={img.caption ?? product.name}
           fill
           preload
+          unoptimized={img.src.startsWith("http")}
           sizes="(min-width: 1024px) 620px, 100vw"
           className={`animate-swap ${fill(active) ? "object-cover" : "object-contain p-6 mix-blend-multiply sm:p-10"}`}
         />
@@ -43,7 +44,14 @@ export default function Gallery({ product }: { product: Product }) {
                 i === active ? "ring-ink" : "ring-transparent opacity-70 hover:opacity-100"
               }`}
             >
-              <Image src={im.src} alt="" fill sizes="120px" className={fill(i) ? "object-cover" : "object-contain p-2 mix-blend-multiply"} />
+              <Image
+                src={im.src}
+                alt=""
+                fill
+                unoptimized={im.src.startsWith("http")}
+                sizes="120px"
+                className={fill(i) ? "object-cover" : "object-contain p-2 mix-blend-multiply"}
+              />
             </button>
           ))}
         </div>

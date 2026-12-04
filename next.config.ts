@@ -4,6 +4,13 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  images: {
+    remotePatterns: [
+      { protocol: "https", hostname: "lh3.googleusercontent.com" },
+      { protocol: "https", hostname: "drive.google.com" },
+      { protocol: "https", hostname: "drive.usercontent.google.com" },
+    ],
+  },
   // Keep links to the old Wix site working
   async redirects() {
     const to = (category: string) => `/services?category=${category}`;

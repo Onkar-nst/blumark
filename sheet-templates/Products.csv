@@ -1,0 +1,254 @@
+slug,category,name,type,model,description,images,photo,highlight_1_label,highlight_1_value,highlight_2_label,highlight_2_value,specs,features,brochure_url,on_request,active
+blu-fe30,forklifts,BLU-FE30 Electric Forklift,3.0 T · Lithium-ion,BLU-FE30,"A 3-ton electric forklift with an industrial lithium-ion battery (BYD cells). It charges fully in about 2 hours, works up to 8 hours on a single charge and is IP65 rated for dusty and wet workplaces.","/images/forklifts/blu-fe30.jpg
+/brochures/blu-fe30-p2.jpg | Salient features",TRUE,Rated capacity,"3,000 kg",Max lift height,"4,500 mm","Power type: Electric (lithium-ion)
+Rated capacity: 3000 kg
+Load centre: 500 mm
+Max lifting height: 4500 mm
+Free lifting height: 1500 mm
+Battery: 80 V / 450 Ah (BYD cells)
+Charger: 80 V 200 Ah fast charge
+IP rating: IP65 (works in all weather)
+Max height after lifting: 5350 mm
+Retracted mast height: 2200 mm
+Overall guard height: 2150 mm
+Fork size (L × W × T): 1220 × 120 × 45 mm
+Wheel base: 1850 mm
+Turning radius: 2600 mm
+Overall length (excluding fork): 2800 mm
+Overall width: 1200 mm
+Travel speed (loaded / unloaded): 15 / 16 km/h
+Lift speed (loaded / unloaded): 350 / 300 mm/s
+Gradeability (loaded): 18%
+Driving motor power: 18 kW
+Lifting motor power: 21 kW
+Service brake: Oil brake
+Self-weight: 4650 kg
+Sound level at driver's seat: 60 dB","Permanent magnet synchronous motor (PMSM): instant torque, smooth acceleration and better energy efficiency
+Industrial lithium-ion battery with BYD cells and a smart BMS: maintenance-free, full charge in about 2 hours
+Up to 8 hours of work on a single charge
+IP65 protection for dusty, wet and demanding workplaces
+Spacious operator area with easy-to-reach controls and front & rear cameras
+Heavy-duty steer axle and reinforced chassis for stability and long life",,FALSE,TRUE
+lithium-forklift-3-4-5t,forklifts,Lithium-ion Forklift 3 to 4.5 T,Electric · Lithium battery,,"Battery forklifts for clean, quiet work indoors and out. The lithium battery comes with a 5-year warranty and charges fully in 2 to 2.5 hours, which suits multi-shift operations.","/images/forklifts/lithium-forklift-3-4-5t.jpg
+/images/forklifts/lithium-forklift-3-4-5t-features.jpg | Key features",TRUE,Capacity,3 to 4.5 T,Power,Lithium-ion,,"Compact, powerful AC motor with faster start-up; no carbon brushes to replace, which saves maintenance cost
+Dynamic load-sensing priority steering for quicker response and a smoother drive
+Imported Inmotion (ZAPI group) electric control with ACS series AC motor drive
+Lithium battery with long service life, 5-year warranty and zero pollution",,FALSE,TRUE
+lithium-forklift-5-8t,forklifts,Lithium-ion Forklift 5 to 8 T,Electric · LiFePO₄ battery,,"Heavy-capacity electric forklifts for 5 to 8 ton loads, with zero emissions and dual-gun fast charging.","/images/forklifts/lithium-forklift-5-8t.jpg
+/images/forklifts/lithium-forklift-5-8t-features.jpg | Key features",TRUE,Capacity,5 to 8 T,Power,Lithium-ion,,"High-quality lithium iron phosphate (LiFePO₄) battery with zero emissions
+Dual-gun fast charging at up to 400 Ah per hour, extending single-shift operating time
+Dynamic load-sensing steering for quicker response and smoother driving
+Drive and steering axles proven on internal-combustion forklifts, for stable performance and easy maintenance
+Standard wide-view 3-stage free-lift mast that improves operator vision by 12%",,FALSE,TRUE
+lithium-forklift-10-12t,forklifts,Lithium-ion Forklift 10 to 12 T,Electric · LiFePO₄ battery,,Electric power for very heavy loads: 10 to 12 ton capacity with a lithium iron phosphate battery and fast charging.,"/images/forklifts/lithium-forklift-10-12t.jpg
+/images/forklifts/lithium-forklift-10-12t-features.jpg | Key features",TRUE,Capacity,10 to 12 T,Power,Lithium-ion,,"Proven internal-combustion forklift architecture, validated by over 30 years of market use
+Drive and steering axles from internal-combustion forklifts for stable performance and easy maintenance
+Dual-gun fast charging at up to 400 Ah per hour
+Lithium iron phosphate (LiFePO₄) battery with zero emissions",,FALSE,TRUE
+diesel-forklift-1-5-5t,forklifts,Diesel Forklift 1.5 to 5 T,Diesel,,"Dependable everyday diesel forklifts for 1.5 to 5 ton loads, for yards, factories and loading bays.","/images/forklifts/diesel-forklift-1-5-5t.jpg
+/images/forklifts/diesel-forklift-1-5-5t-features.jpg | Key features",TRUE,Capacity,1.5 to 5 T,Power,Diesel,,"High-strength cast steel axle and wide-base tyres
+Central electric box inside the engine hood, waterproof and dustproof
+Full hydraulic load-sensing steering: faster and easier to steer
+Real-time system monitoring with fault alarms
+Large non-slip pedals and a small, adjustable steering wheel",,FALSE,TRUE
+diesel-forklift-6-10t,forklifts,Diesel Forklift 6 to 10 T,Diesel,,"Heavy-duty diesel forklifts for 6 to 10 ton loads, with operator safety built in.","/images/forklifts/diesel-forklift-6-10t.jpg
+/images/forklifts/diesel-forklift-6-10t-features.jpg | Key features",TRUE,Capacity,6 to 10 T,Power,Diesel,,"Overhead guard made from a single high-strength steel plate for operator protection
+Intelligent start system with gear lock: the forklift won't start while in gear
+Push-button parking brake that protects against accidental release
+Simplified exhaust with secondary silencing for lower noise
+High-brightness lighting for safer night operation",,FALSE,TRUE
+diesel-forklift-12-16t,forklifts,Diesel Forklift 12 to 16 T,Diesel,,"Big-capacity diesel forklifts for 12 to 16 ton loads, designed for easy operation and servicing.","/images/forklifts/diesel-forklift-12-16t.jpg
+/images/forklifts/diesel-forklift-12-16t-features.jpg | Key features",TRUE,Capacity,12 to 16 T,Power,Diesel,,"Electric one-button parking brake and hydraulic power drive
+Multifunction colour-screen instruments with clear graphics
+Full-view mast with optimised design and external pipeline layout
+Ergonomic design with a wider view and more space for the driver
+Radiator cover opens to 80° for easy servicing",,FALSE,TRUE
+diesel-forklift-16-20t,forklifts,Diesel Forklift 16 to 20 T,Diesel,,"Our largest diesel forklifts, for 16 to 20 ton loads, with a factory-integrated hydraulic fork positioner.","/images/forklifts/diesel-forklift-16-20t.jpg
+/images/forklifts/diesel-forklift-16-20t-features.jpg | Key features",TRUE,Capacity,16 to 20 T,Power,Diesel,,"Box-type internal and external mast with all-round roller bearings for strength and stability
+Hydraulic fork positioner, adjustable from the operator's seat
+Low oil consumption turbocharged engine with high torque reserves
+Transverse oil-cylinder steering axle with full-hydraulic steering",,FALSE,TRUE
+side-loader-forklift,forklifts,Side Loader Forklift,Electric & diesel,,"Electric and diesel side loader forklifts from 3 to 20 tons, engineered for long, heavy and bulky loads.","/images/forklifts/side-loader-forklift.jpg
+/images/forklifts/side-loader-forklift-2.jpg",FALSE,Capacity,3 to 20 T,Power,Electric & diesel,,"Built for long, heavy and bulky loads
+Available in electric and diesel versions",,FALSE,TRUE
+manual-hand-pallet,pallet-trucks,Manual Hand Pallet,Manual Pallet Truck,BLU_HP20/25/30,"Everyday workhorse pallet truck with a high quality pump, ø80 fork wheels and nylon/PU wheels. Available in 1150/1210 mm fork lengths.","/images/products/hand-pallet-1.webp
+/images/products/hand-pallet-2.webp
+/images/products/hand-pallet-3.webp",FALSE,Capacity,2.0 to 3.0 T,Max Lift,185 to 200 mm,"Model: BLU_HP20/25/30
+Capacity: 2.0T, 2.5T, 3.0T
+Max Lifting Height (mm): 185/195/200
+Min Fork Height (mm): 85
+Fork Length (mm): 1150/1210
+Fork Width (mm): 550/685
+Single Fork Width (mm): 160
+Fork Wheel: ø 80
+Wheel: Nylon/PU","Customized specifications are acceptable.
+High quality pump",,FALSE,TRUE
+stainless-steel-hand-pallet,pallet-trucks,Stainless Steel Hand Pallet,Manual · Stainless Steel,BLU_SSHP20/25/30,"Stainless steel pallet trucks in ACS and HPS series, fitted with a high quality pump and nylon/PU wheels.","/images/products/ss-pallet-acs.webp | Stainless Steel Pallet Jack (ACS Series)
+/images/products/ss-pallet-hps.webp | Stainless Pallet Truck (HPS Series)",FALSE,Capacity,2.0 to 3.0 T,Max Lift,185/195 mm,"Model: BLU_SSHP20/25/30
+Capacity: 2.0T, 2.5T, 3.0T
+Max Lifting Height (mm): 185/195
+Min Fork Height (mm): 85
+Fork Length (mm): 1150/1210
+Fork Width (mm): 550/685
+Single Fork Width (mm): 160
+Fork Wheel: ø 80
+Wheel: Nylon/PU","Customized specifications are acceptable.
+High quality pump",,FALSE,TRUE
+low-profile-hand-pallet,pallet-trucks,Low Profile Hand Pallet,Manual · Low Profile,BLU_LHP10/20,Low profile forks with a minimum fork height of just 55 mm for pallets and skids with very little ground clearance.,/images/products/low-profile-pallet.webp,FALSE,Capacity,1.0 / 2.0 T,Min Fork Height,55 mm,"Model: BLU_LHP10/20
+Capacity: 1.0T and 2.0T
+Min Fork Height (mm): 55
+Fork Length (mm): 1150/1210
+Fork Width (mm): 550/680
+Single Fork Width (mm): 160
+Wheel: Nylon/PU","Customized specifications are acceptable.
+High quality pump",,FALSE,TRUE
+roll-pallet-truck,pallet-trucks,Roll Pallet Truck,Manual · Roll Handling,BLU_RHP15,"Built for moving rolls with diameters from 500 mm up to 1300 mm, on a 1350 mm fork with ø200 rear wheels.",/images/products/pallet-truck.webp,FALSE,Capacity,1.5 T,Roll Diameter,500 to 1300 mm,"Model: BLU_RHP15
+Capacity: 1.5T
+Min Roll Diameter (mm): 500/700
+Max Roll Diameter (mm): 800/1300
+Fork Length (mm): 1350
+Fork Width (mm): 860/990
+Rear Wheel: ø 200
+Wheel: Nylon/PU",,,FALSE,TRUE
+heavy-duty-hand-pallet-truck,pallet-trucks,Heavy Duty Hand Pallet Truck,Manual · Heavy Duty,BLU_HP50,A 5-tonne capacity pallet truck with 210 mm wide forks and nylon/steel wheels for the heaviest loads.,/images/products/heavy-duty-pallet.webp,FALSE,Capacity,5.0 T,Max Lift,200 mm,"Model: BLU_HP50
+Capacity: 5.0T
+Max Lifting Height (mm): 200
+Min Fork Height (mm): 90
+Fork Length (mm): 1150
+Fork Width (mm): 580/685
+Single Fork Width (mm): 210
+Fork Wheel: ø 80
+Wheel: Nylon/Steel",,,FALSE,TRUE
+rough-terrain-truck,pallet-trucks,Rough Terrain Truck,Manual · All Terrain,BLU_RTHP12,"Adjustable 265 to 685 mm fork width and solid or pneumatic tyres to move loads across uneven, outdoor ground.",/images/products/pallet-truck.webp,FALSE,Capacity,1.2 T,Turning Radius,1500 mm,"Model: BLU_RTHP12
+Capacity: 1.2T
+Min Fork Height (mm): 70
+Fork Length (mm): 800
+Adjustable Fork Width (mm): 265-685
+Single Fork Width (mm): 120
+Distance inside front wheels (mm): 1230
+Turning Radius (mm): 1500
+Overall Size (L×B×H): 1406×1670×1280
+Wheel: Solid/Pneumatic tyre",,,FALSE,TRUE
+single-fork-lifter,pallet-trucks,Single Fork Lifter,Manual · Single Fork,BLU_SFL/5,"Compact single-fork lifter with PU wheels, lifting from 85 mm up to 250 mm for tight spaces.",/images/products/single-fork-lifter.webp,FALSE,Capacity,500 kg,Max Fork Height,250 mm,"Model: BLU_SFL/5
+Capacity: 500 kg
+Min Fork Height (mm): 85
+Max Fork Height (mm): 250
+Fork Width (mm): 160
+Fork Length (mm): 650
+Wheel: PU",,,FALSE,TRUE
+mechanic-lifter-sr200,pallet-trucks,Hand Pallet Mechanic Lifter (SR200),Manual · Roll Handling,BLU/RP20,"For handling rolls of paper, carpet and textile, with a high quality pump.",/images/products/mechanic-lifter-sr200.webp,FALSE,Capacity,1.5 T,Handles,"Paper, carpet, textile","Model: BLU/RP20
+Application: Roll of paper, carpet, textile
+Capacity: 1.5T","Customized specifications are acceptable.
+High quality pump",,FALSE,TRUE
+semi-electric-hand-pallet,pallet-trucks,Semi Electric Hand Pallet,Semi Electric,BLU_EHP15/20,"Electric drive with a 0.7 kW motor and 24V/20Ah battery, reaching 4.5 km/h unladen with a 1350 mm turning radius.","/images/products/semi-electric-pallet-1.webp | Electric Pallet Truck
+/images/products/semi-electric-pallet-2.webp | Motorized Pallet Jack",FALSE,Capacity,1.5 / 2.0 T,Battery,24V / 20Ah,"Model: BLU_EHP15/20
+Capacity: 1.5T and 2.0T
+Min Fork Height (mm): 85
+Max Lifting Height (mm): 195
+Overall Fork Width (mm): 550/680
+Fork Length (mm): 1150
+Drive: Semi Electric
+Drive Motor: 0.7 kW
+Battery Capacity: 24V/20Ah
+Turning Radius (mm): 1350
+Speed Laden/Unladen (km/h): 4.2/4.5
+Wheel: PU",,,FALSE,TRUE
+full-electric-pallet-truck,pallet-trucks,Full Electric Pallet Truck,Full Electric,BLU_FEHP15,Fully electric drive and lift: 0.75 kW drive motor and 0.5 kW lift motor on a 24V/20Ah battery.,/images/products/full-electric-pallet.webp,FALSE,Capacity,1.5 T,Drive Motor,0.75 kW,"Model: BLU_FEHP15
+Capacity: 1.5T
+Min Fork Height (mm): 85
+Max Lifting Height (mm): 185
+Overall Fork Width (mm): 560/685
+Fork Length (mm): 1150
+Drive: Full Electric
+Drive Motor: 0.75 kW
+Lift Motor: 0.5 kW
+Battery Capacity: 24V/20Ah
+Turning Radius (mm): 1350
+Speed Laden/Unladen (km/h): 4.2/4.5
+Wheel: PU",,,FALSE,TRUE
+high-lift-pallet-truck,pallet-trucks,High-Lift Pallet Truck,Manual · High Lift,,"Heavy-duty pallet truck with high lift capability, designed for superior maneuverability and robust performance.",/images/products/cut-highlift-pallet.webp,FALSE,Lift,High Lift,Specs,On request,,,,TRUE,TRUE
+stainless-steel-digital-weighing-truck,pallet-trucks,Stainless Steel Digital Weighing Truck,Manual · Weighing,,Stainless steel pallet truck with an integrated digital weighing display. Move and weigh in one step.,/images/products/cut-ss-weighing.webp,FALSE,Build,Stainless Steel,Specs,On request,,,,TRUE,TRUE
+full-electric-stacker,stackers,Full Electric Stacker,Full Electric,,A fully electric stacker designed to improve operator productivity with minimal effort.,/images/products/full-electric-stacker.webp,FALSE,Capacity,1500 / 2000 kg,Lift Height,3500 / 3900 mm,"Capacity: 1500 kg and 2000 kg
+Lifting Heights: 3500 mm, 3900 mm
+Load Centre: 600 mm
+Fork Width: 550 mm
+Battery: 24/100
+Service Brake: Electromagnetic","Extended tiller arm ensures smoother steering and maintains a safe operating distance for the user
+Built-in safety elements include a horn, belly reverse switch, and electromagnetic brake
+Comes with an automatic charger and a battery level display",,FALSE,TRUE
+electric-stacker-stand-on,stackers,Electric Stacker (Stand on Platform),Full Electric · Stand On,,"Stand-on platform stacker lifting 1500 kg up to 2900 mm, with an electromagnetic service brake.",/images/products/stand-on-stacker.webp,FALSE,Capacity,1500 kg,Lift Height,2900 mm,"Capacity: 1500 kg
+Load Centre: 600 mm
+Lowered Height: 85 mm
+Lifting Height: 2900 mm
+Lowered Mast Height: 1930 mm
+Lift: 2815 mm
+Fork Length: 1150 mm
+Fork Width: 560 mm
+Battery Voltage: 24/100
+Service Brake: Electromagnetic",,,FALSE,TRUE
+semi-electric-stacker,stackers,Semi-Electric Stacker,Semi Electric,,"Electric lifting with manual travel, a cost-effective step up from manual stacking.",/images/products/semi-electric-stacker.webp,FALSE,Capacity,1.5 T,Drive,Semi Electric,Capacity: 1.5T,"Customized specifications are acceptable.
+High quality pump",,FALSE,TRUE
+semi-electric-stacker-epm,stackers,Semi-Electric Stacker (EPM Series),Semi Electric,,EPM series semi-electric stacker for repetitive lifting with minimal operator effort.,/images/products/semi-electric-epm.webp,FALSE,Capacity,1.5 T,Series,EPM,Capacity: 1.5T,"Customized specifications are acceptable.
+High quality pump",,FALSE,TRUE
+semi-electric-stacker-spn-fw,stackers,Semi-Electric Stacker with Straddle Leg (SPN.FW),Semi Electric · Straddle,,Straddle-leg semi-electric stacker (SPN.FW series) for handling closed and open pallets.,/images/products/semi-electric-spn.webp,FALSE,Capacity,1.5 T,Series,SPN.FW,Capacity: 1.5T,"Customized specifications are acceptable.
+High quality pump",,FALSE,TRUE
+straddle-legs-stacker-gt,stackers,Straddle Legs Stacker (GT Series),Manual · Straddle,,Manual GT series stacker with straddle legs for stable lifting across variable heights.,/images/products/straddle-gt.webp,FALSE,Capacity,1.5 T,Series,GT,Capacity: 1.5T,"Customized specifications are acceptable.
+High quality pump",,FALSE,TRUE
+heavy-duty-hand-stacker-pa,stackers,Heavy Duty Hand Stacker (PA Series),Manual · Heavy Duty,,Heavy duty PA series hand stacker with a high quality hydraulic pump.,/images/products/hand-stacker-pa.webp,FALSE,Capacity,1.5 T,Series,PA,Capacity: 1.5T,"Customized specifications are acceptable.
+High quality pump",,FALSE,TRUE
+hydraulic-pallet-tilter-lt0892,stackers,Hydraulic Pallet Tilter (LT0892),Manual · Hydraulic,,Hydraulic pallet tilter that lifts and tilts loads to an ergonomic working position.,/images/products/pallet-tilter.webp,FALSE,Capacity,1.5 T,Model,LT0892,Capacity: 1.5T,"Customized specifications are acceptable.
+High quality pump",,FALSE,TRUE
+electric-counter-balance,stackers,Electric Counter Balance,Electric · Counterbalance,,"Counterbalanced electric stacker with no straddle legs, so it can handle pallets of any base design.",/images/products/cut-counter-balance.webp,FALSE,Drive,Electric,Specs,On request,,,,TRUE,TRUE
+power-stacker-straddle-leg,stackers,Power Stacker with Straddle Leg,Electric · Straddle,,Powered stacker with straddle legs for stable lifting of wide loads.,/images/products/cut-power-stacker-straddle.webp,FALSE,Drive,Electric,Specs,On request,,,,TRUE,TRUE
+power-stacker,stackers,Power Stacker,Electric,,Fully powered stacker designed to improve operator productivity with minimal effort.,/images/products/cut-power-stacker.webp,FALSE,Drive,Electric,Specs,On request,,,,TRUE,TRUE
+electric-order-picker,order-pickers,Electric Order Picker,Battery Lift · Hand Pushed,,"Dramatically reduces strain, increases safety and productivity in repeat picking applications.",/images/products/electric-order-picker.webp,FALSE,Capacity,200 kg,Raised Height,1500 mm,"Capacity: 200 kg (including operator)
+Lowered Table Height: 670 mm
+Raised Table Height: 1500 mm
+Platform Size (L×W): 600 × 550 mm
+Power Pack: DC, 700W
+Battery: 12V/45Ah
+Overall Size: 1210 × 630 × 1040 mm","Mandatory two handed controls safety bar
+Hand pushed unit which is easy to maneuver
+Two parking brakes ensure safety rest
+Quick battery operated lift to desired height",,FALSE,TRUE
+high-lift-order-picker,order-pickers,High Lift Order Picker,High Lift,,Used in repeat picking applications. Extra stabilizer and floor brake improve stability at height.,/images/products/high-lift-order-picker.webp,FALSE,Capacity,200 kg,Max Height,2700 mm,"Capacity (including operator): 200 kg
+Lowered Table Height (mm): 480
+Max Table Height (mm): 2700
+Platform Size (mm): 640 × 600","Used in repeat picking applications
+Extra stabilizer and floor brake improve stability",,FALSE,TRUE
+self-propelled-order-picker,order-pickers,Self Propelled Order Picker,Electric Lift & Drive,,Electric lifting and electric moving with CAN bus technology and proportional controls.,/images/products/self-propelled-order-picker.webp,FALSE,Capacity,300 kg,Platform Height,2.7 to 4.5 m,"Capacity: 300 kg
+Platform Floor Height: 2700, 3300, 4000, 4500 mm
+Lifting / Moving: Electric / Electric","CAN bus technology
+Proportional controls
+Battery charge indicator
+Forklift pockets
+Safety brackets
+Low voltage alarm
+Emergency down button
+Charger protection
+Controller temperature protection",,FALSE,TRUE
+semi-electric-order-picker,order-pickers,Semi Electric Order Picker,Electric Lift · Manual Move,,"Electric lifting with manual moving, proportional controls and a full set of safety protections.",/images/products/semi-electric-order-picker.webp,FALSE,Capacity,200 kg,Lift Height,2.72 to 4.5 m,"Capacity: 200 kg
+Lifting Height: 2720, 3300, 4000, 4500 mm
+Lifting / Moving: Electric / Manual","Proportional controls
+Battery charge indicator
+Forklift pockets
+Safety brackets
+Low voltage alarm
+Emergency down button
+Charger protection
+Controller temperature protection",,FALSE,TRUE
+mini-scissor-work-platform,scissor-platforms,Mini Scissor Work Platform,Electric Lift · Manual Move,,"Compact design provides access in and around confined work areas, with a built-in charger and emergency stop.","/images/products/mini-scissor-1.webp
+/images/products/mini-scissor-2.webp",FALSE,Capacity,300 kg,Max Height,1.7 to 4.8 m,"Capacity: 300 kg (with support leg)
+Max. Platform Height: 1700, 3000, 3900, 4800 mm
+Lifting / Moving: Electric / Manual","With built-in charger
+Battery charge indicator
+Safety brackets
+Emergency stop button
+Compact design provides access in and around confined work areas",,FALSE,TRUE
+scissor-type-elevating-platform,scissor-platforms,Scissor Type Elevating Platform,Electric Lift,,Electric lifting up to 10 m with the option of a drive wheel for electric moving or manual moving.,"/images/products/scissor-elevating-1.webp
+/images/products/scissor-elevating-2.webp
+/images/products/scissor-elevating-3.webp",FALSE,Capacity,500 kg,Max Height,6 / 8 / 10 m,"Capacity: 500 kg
+Max. Platform Height: 6000, 8000, 10000 mm
+Lifting: Electric
+Moving Option: Drive wheel (electric) or manual",Standard equipment,,FALSE,TRUE
+self-propelled-scissor-platform,scissor-platforms,Self Propelled Scissor Platform,Electric Lift & Drive,,"Self-propelled scissor lift offering stable, vertical elevation for indoor maintenance, inventory handling and construction tasks.",/images/products/cut-self-propelled-scissor.webp,FALSE,Drive,Self Propelled,Specs,On request,,,,TRUE,TRUE

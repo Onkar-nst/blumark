@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import PageHero from "@/components/ui/PageHero";
 import Catalog from "@/components/services/Catalog";
 import { redirect } from "next/navigation";
-import { isCategoryId, products } from "@/data/products";
+import { getCatalog } from "@/lib/catalog";
 
 export const metadata: Metadata = {
   title: "Products",
@@ -12,16 +12,24 @@ export const metadata: Metadata = {
 };
 
 async function CatalogFromParams({ searchParams }: { searchParams: PageProps<"/services">["searchParams"] }) {
-  const sp = await searchParams;
-  const category = isCategoryId(sp.category) ? sp.category : "forklifts";
+  const [sp, { categories, products }] = await Promise.all([searchParams, getCatalog()]);
+  const defaultCategory = categories[0]?.id ?? "forklifts";
+  const category =
+    typeof sp.category === "string" && categories.some((c) => c.id === sp.category)
+      ? sp.category
+      : defaultCategory;
+
   // Old links opened a product popup via ?product=slug; send them to the product page instead.
   if (typeof sp.product === "string" && products.some((p) => p.slug === sp.product)) {
     redirect(`/products/${sp.product}`);
   }
-  return <Catalog key={category} initialCategory={category} />;
+  return <Catalog key={category} categories={categories} products={products} initialCategory={category} />;
 }
 
-export default function ServicesPage({ searchParams }: PageProps<"/services">) {
+export default async function ServicesPage({ searchParams }: PageProps<"/services">) {
+  const { categories, products } = await getCatalog();
+  const defaultCategory = categories[0]?.id ?? "forklifts";
+
   return (
     <>
       <PageHero
@@ -30,7 +38,7 @@ export default function ServicesPage({ searchParams }: PageProps<"/services">) {
         text="Sales, rental and service. Pick a category to see the models we offer, open any machine for photos and full specifications, or ask us for a quote."
       />
 
-      <Suspense fallback={<Catalog initialCategory="forklifts" />}>
+      <Suspense fallback={<Catalog categories={categories} products={products} initialCategory={defaultCategory} />}>
         <CatalogFromParams searchParams={searchParams} />
       </Suspense>
 

@@ -4,7 +4,8 @@ import { ArrowUpRight } from "lucide-react";
 import type { Product } from "@/data/products";
 
 export default function ProductCard({ product }: { product: Product }) {
-  const [h1, h2] = product.highlights;
+  const highlights = product.highlights.slice(0, 2);
+  const mainSrc = product.images[0]?.src ?? "/images/site/products-hero.webp";
   return (
     <Link
       href={`/products/${product.slug}`}
@@ -12,9 +13,10 @@ export default function ProductCard({ product }: { product: Product }) {
     >
       <div className="relative aspect-[4/3.6] w-full overflow-hidden rounded-md">
         <Image
-          src={product.images[0].src}
+          src={mainSrc}
           alt={product.name}
           fill
+          unoptimized={mainSrc.startsWith("http")}
           sizes="(min-width: 1280px) 300px, (min-width: 640px) 45vw, 100vw"
           className={`transition-transform duration-500 group-hover:scale-105 ${
             product.photo ? "object-cover" : "object-contain p-4 mix-blend-multiply"
@@ -38,14 +40,16 @@ export default function ProductCard({ product }: { product: Product }) {
           </span>
         </div>
 
-        <dl className="mt-5 grid grid-cols-2 gap-3 border-t border-line pt-4 text-sm">
-          {[h1, h2].map((s) => (
-            <div key={s.label} className="min-w-0">
-              <dt className="text-muted">{s.label}</dt>
-              <dd className="truncate font-semibold text-ink" title={s.value}>{s.value}</dd>
-            </div>
-          ))}
-        </dl>
+        {highlights.length > 0 && (
+          <dl className="mt-5 grid grid-cols-2 gap-3 border-t border-line pt-4 text-sm">
+            {highlights.map((s) => (
+              <div key={s.label} className="min-w-0">
+                <dt className="text-muted">{s.label}</dt>
+                <dd className="truncate font-semibold text-ink" title={s.value}>{s.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
       </div>
     </Link>
   );

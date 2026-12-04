@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useTransition } from "react";
 import { CheckCircle2 } from "lucide-react";
-import { categories, products } from "@/data/products";
+import { submitContact } from "@/app/actions/contact";
 import { site, whatsappLink } from "@/data/site";
 import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 
@@ -30,42 +30,58 @@ function compose(f: Fields) {
   return [details.join("\n"), f.message.trim()].filter(Boolean).join("\n\n");
 }
 
-export default function ContactForm({ defaultProduct = "" }: { defaultProduct?: string }) {
-  const [f, setF] = useState<Fields>({
+export default function ContactForm({
+  defaultProduct = "",
+  productOptions = [],
+}: {
+  defaultProduct?: string;
+  productOptions?: string[];
+}) {
+  const initialFields: Fields = {
     firstName: "",
     lastName: "",
     email: "",
     phone: "",
     product: defaultProduct,
     message: defaultProduct ? `I'd like a quote for the ${defaultProduct}.` : "",
-  });
+  };
+  const [f, setF] = useState<Fields>(initialFields);
   const [sent, setSent] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [pending, startTransition] = useTransition();
 
   const set = (k: keyof Fields) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
     setF((v) => ({ ...v, [k]: e.target.value }));
 
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const subject = `Enquiry${f.product ? `: ${f.product}` : ""} from ${f.firstName}`;
-    window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(compose(f))}`;
-    setSent(true);
+    setError(null);
+    startTransition(async () => {
+      const res = await submitContact(f);
+      if (res.ok) {
+        setSent(true);
+      } else {
+        setError(res.error ?? "Something went wrong. Please try again.");
+      }
+    });
   };
 
-  const productOptions = [
-    ...categories.map((c) => c.name),
-    ...products.map((p) => p.name),
-  ];
+  const resetForm = () => {
+    setF(initialFields);
+    setError(null);
+    setSent(false);
+  };
 
   return (
     <div className="rounded-lg bg-surface p-6 sm:p-8">
         {sent ? (
-          <div className="flex min-h-[26rem] flex-col items-center justify-center text-center">
+          <div role="status" className="flex min-h-[26rem] flex-col items-center justify-center text-center">
             <CheckCircle2 className="size-12 text-brand" />
             <h3 className="mt-4 text-2xl font-semibold text-ink">Thanks for getting in touch</h3>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted">
-              Your email app should have opened with your enquiry ready to send to{" "}
-              <span className="font-medium text-ink">{site.email}</span>. Prefer chat? Send the same message on
-              WhatsApp.
+              Your enquiry has been sent to our team at{" "}
+              <span className="font-medium text-ink">{site.email}</span>. We&apos;ll get back to you shortly. Prefer
+              chat? Send the same message on WhatsApp.
             </p>
             <div className="mt-7 flex flex-wrap justify-center gap-3">
               <a
@@ -76,8 +92,8 @@ export default function ContactForm({ defaultProduct = "" }: { defaultProduct?: 
               >
                 <WhatsAppIcon className="size-4" /> Send on WhatsApp
               </a>
-              <button type="button" onClick={() => setSent(false)} className="btn-outline">
-                Edit message
+              <button type="button" onClick={resetForm} className="btn-outline">
+                Send another message
               </button>
             </div>
           </div>
@@ -118,9 +134,15 @@ export default function ContactForm({ defaultProduct = "" }: { defaultProduct?: 
               </div>
             </div>
 
+            {error && (
+              <p role="alert" className="mt-4 rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">
+                {error}
+              </p>
+            )}
+
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <button type="submit" className="btn-dark">
-                Send message
+              <button type="submit" disabled={pending} className="btn-dark disabled:opacity-60">
+                {pending ? "Sending…" : "Send message"}
               </button>
               <a
                 href={whatsappLink(compose(f) || "Hi Blumark Industries, I have an enquiry.")}

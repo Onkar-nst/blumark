@@ -5,15 +5,15 @@ import path from "node:path";
 import { cookies } from "next/headers";
 import { refresh } from "next/cache";
 import { ACCESS_COOKIE, interests } from "@/data/leads";
+import { sendEnquiryEmail } from "@/lib/mailer";
 
 export type LeadState = { ok: boolean; error?: string; values?: Record<string, string> };
 
 const clean = (v: FormDataEntryValue | null, max = 200) => String(v ?? "").trim().slice(0, max);
 
 /**
- * Saves an enquiry and unlocks gated downloads for this visitor.
- * Leads are appended to /leads/leads.jsonl on the server.
- * TODO: forward to email / CRM / Google Sheet before going live on a serverless host.
+ * Sends a lead enquiry email via Nodemailer, logs locally in non-serverless dev,
+ * and unlocks gated downloads for this visitor.
  */
 export async function submitLead(_prev: LeadState, form: FormData): Promise<LeadState> {
   const values = {
@@ -34,9 +34,44 @@ export async function submitLead(_prev: LeadState, form: FormData): Promise<Lead
   if (!(interests as readonly string[]).includes(values.interest))
     return { ok: false, error: "Please choose what you're interested in.", values };
 
-  const dir = path.join(process.cwd(), "leads");
-  await mkdir(dir, { recursive: true });
-  await appendFile(path.join(dir, "leads.jsonl"), JSON.stringify({ ...values, at: new Date().toISOString() }) + "\n");
+  try {
+    await sendEnquiryEmail({
+      heading: "New Product / Brochure Enquiry",
+      subject: `Enquiry (${values.source || "Website"}): ${values.interest} — ${values.name}`,
+      replyToName: values.name,
+      replyToEmail: values.email,
+      fields: [
+        { label: "Name", value: values.name },
+        { label: "Email", value: values.email },
+        { label: "Phone", value: values.phone },
+        { label: "Company", value: values.company },
+        { label: "Interested in", value: values.interest },
+        { label: "Source page", value: values.source },
+      ],
+      message: values.message,
+    });
+  } catch (err) {
+    console.error("[submitLead] Failed to send email:", err);
+    return {
+      ok: false,
+      error: "We couldn't send your enquiry right now. Please try again or reach us on WhatsApp.",
+      values,
+    };
+  }
+
+  // Keep local JSONL backup during local development; serverless hosts like Vercel have a read-only FS.
+  if (!process.env.VERCEL) {
+    try {
+      const dir = path.join(process.cwd(), "leads");
+      await mkdir(dir, { recursive: true });
+      await appendFile(
+        path.join(dir, "leads.jsonl"),
+        JSON.stringify({ ...values, at: new Date().toISOString() }) + "\n",
+      );
+    } catch {
+      // Non-fatal if filesystem is read-only
+    }
+  }
 
   (await cookies()).set(ACCESS_COOKIE, "1", {
     httpOnly: true,

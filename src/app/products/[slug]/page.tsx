@@ -1,31 +1,29 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import Image from "next/image";
-import { ArrowRight, ArrowUpRight, Check, ChevronRight, Phone, Ruler, ShieldCheck, Truck } from "lucide-react";
+import { ArrowRight, Check, ChevronRight, FileText, Phone, Ruler, ShieldCheck, Truck } from "lucide-react";
 import Gallery from "@/components/product/Gallery";
 import ProductCard from "@/components/services/ProductCard";
 import SectionHeading from "@/components/ui/SectionHeading";
 import CtaBand from "@/components/ui/CtaBand";
 import ProductEnquiry from "@/components/product/ProductEnquiry";
-import { categories, products, productsBy } from "@/data/products";
+import { filterProductsByCategory, getCatalog } from "@/lib/catalog";
 import { site, whatsappLink } from "@/data/site";
 import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 
-const find = (slug: string) => products.find((p) => p.slug === slug);
-
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const { products } = await getCatalog();
   return products.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/products/[slug]">): Promise<Metadata> {
-  const { slug } = await params;
-  const p = find(slug);
+  const [{ slug }, { products }] = await Promise.all([params, getCatalog()]);
+  const p = products.find((item) => item.slug === slug);
   if (!p) return {};
   return {
     title: p.name,
     description: p.description,
-    openGraph: { images: [p.images[0].src] },
+    openGraph: p.images[0] ? { images: [p.images[0].src] } : undefined,
   };
 }
 
@@ -36,12 +34,16 @@ const assurances = [
 ];
 
 export default async function ProductPage({ params }: PageProps<"/products/[slug]">) {
-  const { slug } = await params;
-  const p = find(slug);
+  const [{ slug }, { categories, products }] = await Promise.all([params, getCatalog()]);
+  const p = products.find((item) => item.slug === slug);
   if (!p) notFound();
 
-  const cat = categories.find((c) => c.id === p.category)!;
-  const siblings = productsBy(p.category);
+  const cat = categories.find((c) => c.id === p.category) ?? {
+    id: p.category,
+    name: p.category,
+    short: p.category,
+  };
+  const siblings = filterProductsByCategory(products, p.category);
   const idx = siblings.findIndex((x) => x.slug === p.slug);
   const prev = siblings[(idx - 1 + siblings.length) % siblings.length];
   const next = siblings[(idx + 1) % siblings.length];
@@ -109,6 +111,16 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
             <a href={site.phoneHref} className="btn-outline">
               <Phone className="size-4" /> {site.phone}
             </a>
+            {p.brochureUrl && (
+              <a
+                href={p.brochureUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-outline sm:col-span-2"
+              >
+                <FileText className="size-4" /> View / Download Brochure
+              </a>
+            )}
           </div>
 
           <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
@@ -184,48 +196,6 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
           )}
         </div>
       </section>
-
-      {/* Technical parameter pages from the company catalogue */}
-      {p.sheets && p.sheets.length > 0 && (
-        <section id="technical" className="scroll-mt-24 border-t border-line py-8 sm:py-12">
-          <div className="container-x">
-            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-              <SectionHeading
-                eyebrow="Technical parameters"
-                title="Full spec sheet."
-                text="Every model in this range, with dimensions and mast options. Click a sheet to open it full size."
-              />
-            </div>
-            <div className={`mt-8 grid gap-4 ${p.sheets.length > 1 ? "lg:grid-cols-2" : ""}`}>
-              {p.sheets.map((sh) => (
-                <a
-                  key={sh.src}
-                  href={sh.src}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group block overflow-hidden rounded-lg ring-1 ring-line"
-                >
-                  <div className="relative aspect-[3000/2130] bg-soft">
-                    <Image
-                      src={sh.src}
-                      alt={`${p.name}: ${sh.caption}`}
-                      fill
-                      sizes={p.sheets!.length > 1 ? "(min-width: 1024px) 600px, 100vw" : "(min-width: 1280px) 1216px, 100vw"}
-                      className="object-contain"
-                    />
-                  </div>
-                  <span className="flex items-center justify-between gap-3 border-t border-line px-5 py-3.5 font-medium text-ink">
-                    {sh.caption}
-                    <span className="flex items-center gap-1 text-sm text-muted group-hover:text-ink">
-                      Open full size <ArrowUpRight className="size-4" />
-                    </span>
-                  </span>
-                </a>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
 
       {/* Related */}
       {related.length > 0 && (

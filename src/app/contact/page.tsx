@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import PageHero from "@/components/ui/PageHero";
 import ContactForm from "@/components/contact/ContactForm";
+import { getCatalog } from "@/lib/catalog";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -13,13 +14,25 @@ export const metadata: Metadata = {
 
 const mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.mapQuery)}`;
 
-async function FormFromParams({ searchParams }: { searchParams: PageProps<"/contact">["searchParams"] }) {
+async function FormFromParams({
+  searchParams,
+  productOptions,
+}: {
+  searchParams: PageProps<"/contact">["searchParams"];
+  productOptions: string[];
+}) {
   const sp = await searchParams;
   const product = typeof sp.product === "string" ? sp.product.slice(0, 120) : "";
-  return <ContactForm key={product} defaultProduct={product} />;
+  return <ContactForm key={product} defaultProduct={product} productOptions={productOptions} />;
 }
 
-export default function ContactPage({ searchParams }: PageProps<"/contact">) {
+export default async function ContactPage({ searchParams }: PageProps<"/contact">) {
+  const { categories, products } = await getCatalog();
+  const productOptions = [
+    ...categories.map((c) => c.name),
+    ...products.map((p) => p.name),
+  ];
+
   return (
     <>
       <PageHero
@@ -29,8 +42,8 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
       />
 
       <section className="container-x grid gap-10 py-8 sm:py-10 lg:grid-cols-[1.3fr_1fr]">
-        <Suspense fallback={<ContactForm />}>
-          <FormFromParams searchParams={searchParams} />
+        <Suspense fallback={<ContactForm productOptions={productOptions} />}>
+          <FormFromParams searchParams={searchParams} productOptions={productOptions} />
         </Suspense>
 
         <div className="space-y-6">

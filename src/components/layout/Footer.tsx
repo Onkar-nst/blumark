@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Logo from "@/components/ui/Logo";
 import { navLinks, site } from "@/data/site";
-import { categories } from "@/data/products";
+import { getCatalog } from "@/lib/catalog";
 
 async function currentYear() {
   "use cache";
@@ -9,7 +9,7 @@ async function currentYear() {
 }
 
 export default async function Footer() {
-  const year = await currentYear();
+  const [year, { categories }] = await Promise.all([currentYear(), getCatalog()]);
   return (
     <footer className="bg-navy-950 text-[15px] text-white/60">
       <div className="container-x grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.3fr]">

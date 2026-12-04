@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
-import { categories, productsBy, type CategoryId } from "@/data/products";
+import type { Category, CategoryId, Product } from "@/data/products";
 import ProductCard from "./ProductCard";
 
 function setUrl(category: CategoryId) {
@@ -13,17 +13,23 @@ function setUrl(category: CategoryId) {
 // `compact` is the home-page version: no category heading, no URL changes,
 // and at most `limit` models with a link to the full list.
 export default function Catalog({
+  categories,
+  products,
   initialCategory,
   compact = false,
   limit = 6,
 }: {
+  categories: Category[];
+  products: Product[];
   initialCategory: CategoryId;
   compact?: boolean;
   limit?: number;
 }) {
   const [active, setActive] = useState<CategoryId>(initialCategory);
-  const cat = categories.find((c) => c.id === active)!;
-  const all = productsBy(active);
+  const cat = categories.find((c) => c.id === active) ?? categories[0];
+  const activeId = cat?.id ?? active;
+  const productsBy = (id: CategoryId) => products.filter((p) => p.category === id);
+  const all = productsBy(activeId);
   const list = compact ? all.slice(0, limit) : all;
 
   const select = (id: CategoryId) => {
@@ -74,7 +80,7 @@ export default function Catalog({
 
         {/* Products */}
         <div className="min-w-0">
-          {!compact && (
+          {!compact && cat && (
           <header>
             <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-baseline">
               <h2 className="text-4xl leading-none text-ink sm:text-5xl">{cat.name}</h2>
@@ -91,10 +97,10 @@ export default function Catalog({
 
           <div className={`flex items-baseline justify-between gap-4 ${compact ? "" : "mt-10"}`}>
             <p className="text-sm text-muted">
-              {compact ? `${cat.name} · ` : ""}
+              {compact && cat ? `${cat.name} · ` : ""}
               {all.length} models
             </p>
-            {compact && all.length > list.length && (
+            {compact && cat && all.length > list.length && (
               <Link
                 href={`/services?category=${cat.id}`}
                 className="group flex items-center gap-1.5 text-sm font-medium text-brand hover:text-ink"

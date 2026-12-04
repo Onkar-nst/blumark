@@ -6,7 +6,7 @@ import CtaBand from "@/components/ui/CtaBand";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { coreValues } from "@/data/content";
 import IndustriesCarousel from "@/components/about/IndustriesCarousel";
-import { products } from "@/data/products";
+import { getCatalog } from "@/lib/catalog";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -51,7 +51,8 @@ function MissionVision() {
   );
 }
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const { products } = await getCatalog();
   return (
     <>
       <PageHero
