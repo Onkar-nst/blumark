@@ -119,7 +119,19 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
             {p.highlights.map((h) => (
               <div key={h.label} className="bg-white p-5">
                 <dt className="text-sm text-muted">{h.label}</dt>
-                <dd className="mt-1 font-display text-4xl leading-none font-bold text-ink">{h.value}</dd>
+                <dd className="mt-1 font-display text-4xl leading-none font-bold text-ink">
+                  {(() => {
+                    // "2,500 kg" → big "2,500" + small "kg" on the same line
+                    const m = h.value.match(/^([\d.,/\s–-]*\d)\s*([^\d].*)$/);
+                    if (!m) return h.value;
+                    return (
+                      <>
+                        {m[1]}
+                        <span className="ml-1 text-xl font-semibold text-ink/60">{m[2]}</span>
+                      </>
+                    );
+                  })()}
+                </dd>
               </div>
             ))}
           </dl>

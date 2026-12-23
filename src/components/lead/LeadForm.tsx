@@ -1,12 +1,13 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, type ReactNode } from "react";
 import { ArrowRight, CheckCircle2, Lock, MessageSquare } from "lucide-react";
 import { submitLead, type LeadState } from "@/app/actions/lead";
 import { interests } from "@/data/leads";
 
+// 16px text on phones stops iOS Safari from zooming in when a field is tapped.
 const field =
-  "mt-1.5 w-full rounded-md border border-line bg-white px-3.5 py-2.5 text-[15px] text-ink outline-none focus:border-ink focus:ring-2 focus:ring-ink/10";
+  "mt-1.5 w-full rounded-md border border-line bg-white px-3.5 py-3 text-base text-ink outline-none placeholder:text-ink/35 focus:border-ink focus:ring-2 focus:ring-ink/10 sm:py-2.5 sm:text-[15px]";
 const label = "block text-sm font-medium text-ink";
 
 export default function LeadForm({
@@ -22,7 +23,7 @@ export default function LeadForm({
 }: {
   /** Where the form was filled, e.g. "blu-fe30" or "catalogue". */
   source: string;
-  title?: string;
+  title?: ReactNode;
   text?: string;
   cta?: string;
   pendingText?: string;
@@ -35,7 +36,7 @@ export default function LeadForm({
 }) {
   const [state, action, pending] = useActionState<LeadState, FormData>(submitLead, { ok: false });
   const v = state.values ?? {};
-  const box = `rounded-lg p-6 sm:p-7 ${dark ? "bg-white" : "bg-soft"} ${className}`;
+  const box = `rounded-xl p-5 ring-1 ring-line sm:rounded-lg sm:p-7 sm:ring-0 ${dark ? "bg-white" : "bg-soft"} ${className}`;
 
   if (state.ok && doneText) {
     return (
@@ -49,7 +50,7 @@ export default function LeadForm({
 
   return (
     <form action={action} className={box}>
-      <p className="flex items-center gap-2 text-sm font-medium text-ink/60">
+      <p className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-xs font-semibold text-ink/70 ring-1 ring-line sm:rounded-none sm:bg-transparent sm:p-0 sm:text-sm sm:font-medium sm:text-ink/60 sm:ring-0">
         {enquiry ? (
           <>
             <MessageSquare className="size-4" /> Product enquiry
@@ -60,11 +61,11 @@ export default function LeadForm({
           </>
         )}
       </p>
-      <h3 className="mt-2 font-display text-3xl leading-none font-bold text-ink uppercase">{title}</h3>
+      <h3 className="mt-3 font-display text-[1.75rem] leading-[0.95] font-bold text-ink uppercase sm:mt-2 sm:text-3xl sm:leading-none">{title}</h3>
       <p className="mt-2 text-sm leading-relaxed text-muted">{text}</p>
 
       <input type="hidden" name="source" value={source} />
-      <div className="mt-5 grid gap-3.5 sm:grid-cols-2">
+      <div className="mt-5 grid gap-4 sm:grid-cols-2 sm:gap-3.5">
         <div>
           <label htmlFor={`${source}-name`} className={label}>Name *</label>
           <input id={`${source}-name`} name="name" required autoComplete="name" defaultValue={v.name} className={field} />
@@ -96,7 +97,7 @@ export default function LeadForm({
             <textarea
               id={`${source}-message`}
               name="message"
-              rows={4}
+              rows={3}
               defaultValue={v.message}
               placeholder="Quantity, capacity, lift height, delivery location…"
               className={`${field} resize-y`}
@@ -111,11 +112,13 @@ export default function LeadForm({
         </p>
       )}
 
-      <button type="submit" disabled={pending} className="btn-dark group mt-5 w-full disabled:opacity-60">
+      <button type="submit" disabled={pending} className="btn-dark group mt-6 w-full !py-3.5 disabled:opacity-60 sm:mt-5">
         {pending ? pendingText : cta}
         {!pending && <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />}
       </button>
-      <p className="mt-3 text-xs text-muted">We&apos;ll only use these details to help with your enquiry.</p>
+      <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-xs text-muted sm:justify-start sm:text-left">
+        <Lock className="size-3 shrink-0" /> We&apos;ll only use these details to help with your enquiry.
+      </p>
     </form>
   );
 }

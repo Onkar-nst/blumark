@@ -12,10 +12,11 @@ export default async function Footer() {
   const [year, { categories }] = await Promise.all([currentYear(), getCatalog()]);
   return (
     <footer className="bg-navy-950 text-[15px] text-white/60">
-      <div className="container-x grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.3fr]">
-        <div>
+      {/* Mobile: logo and contact full width, Company + Products side by side. */}
+      <div className="container-x grid grid-cols-2 gap-x-6 gap-y-10 py-12 lg:grid-cols-[1.5fr_1fr_1fr_1.3fr]">
+        <div className="col-span-2 text-center sm:col-span-1 sm:text-left">
           <Logo light />
-          <p className="mt-5 max-w-xs leading-relaxed">
+          <p className="mx-auto mt-5 max-w-xs leading-relaxed sm:mx-0">
             Pallet trucks, stackers, order pickers and scissor lifts. Based in Mumbai, supplying across India.
           </p>
         </div>
@@ -42,7 +43,7 @@ export default async function Footer() {
           </ul>
         </div>
 
-        <div>
+        <div className="col-span-2 sm:col-span-1">
           <h3 className="text-sm font-medium text-white">Contact</h3>
           <ul className="mt-4 space-y-2.5">
             <li><a href={site.phoneHref} className="hover:text-white">{site.phone}</a></li>
@@ -53,7 +54,7 @@ export default async function Footer() {
         </div>
       </div>
 
-      <div className="container-x overflow-hidden" aria-hidden>
+      <div className="container-x hidden overflow-hidden sm:block" aria-hidden>
         <p className="-mb-[0.18em] text-[22vw] leading-[0.8] font-bold tracking-tighter text-white/[0.06] select-none lg:text-[17rem]">
           BLUMARK
         </p>

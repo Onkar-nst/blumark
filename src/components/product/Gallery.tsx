@@ -35,7 +35,7 @@ export default function Gallery({ product }: { product: Product }) {
         <div className="mt-4 grid grid-cols-4 gap-3 sm:grid-cols-5">
           {product.images.map((im, i) => (
             <button
-              key={im.src}
+              key={`${i}-${im.src}`}
               type="button"
               onClick={() => setActive(i)}
               aria-label={`Show photo ${i + 1}`}

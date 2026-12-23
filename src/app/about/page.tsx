@@ -37,12 +37,15 @@ function MissionVision() {
             key={m.title}
             className="rounded-2xl border border-line bg-gradient-to-br from-white to-[#f7f8fc] p-8 shadow-[0_8px_30px_-12px_rgba(12,17,29,0.12)] transition-shadow duration-300 hover:shadow-[0_16px_40px_-16px_rgba(49,71,158,0.25)] sm:p-10"
           >
-            <span className="grid size-14 place-items-center rounded-full border border-brand/15 bg-[#f3f5fb] text-brand">
-              <m.icon className="size-6" strokeWidth={1.8} />
-            </span>
-            <h2 className="mt-6 font-sans text-3xl font-medium tracking-tight text-ink normal-case sm:text-[2rem]">
-              {m.title}
-            </h2>
+            {/* Mobile: icon and title side by side; sm+: title below the icon */}
+            <div className="flex items-center gap-4 sm:block">
+              <span className="grid size-14 shrink-0 place-items-center rounded-full border border-brand/15 bg-[#f3f5fb] text-brand">
+                <m.icon className="size-6" strokeWidth={1.8} />
+              </span>
+              <h2 className="font-sans text-3xl font-medium tracking-tight text-ink normal-case sm:mt-6 sm:text-[2rem]">
+                {m.title}
+              </h2>
+            </div>
             <p className="mt-4 text-lg leading-relaxed text-muted">{m.text}</p>
           </article>
         ))}
@@ -132,8 +135,11 @@ export default async function AboutPage() {
           <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {coreValues.map((v, i) => (
               <li key={v.title} className="rounded-lg bg-white p-6">
-                <span className="text-sm font-semibold text-brand">0{i + 1}</span>
-                <h3 className="mt-3 text-lg leading-snug font-semibold text-ink">{v.title}</h3>
+                {/* Mobile: number and title side by side; sm+: title below the number */}
+                <div className="flex items-baseline gap-3 sm:block">
+                  <span className="text-sm font-semibold text-brand">0{i + 1}</span>
+                  <h3 className="text-lg leading-snug font-semibold text-ink sm:mt-3">{v.title}</h3>
+                </div>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{v.text}</p>
               </li>
             ))}

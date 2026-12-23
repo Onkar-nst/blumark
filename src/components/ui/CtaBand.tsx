@@ -26,21 +26,24 @@ export default function CtaBand({
             <p className="eyebrow !text-white/60">Get a quote</p>
             <h2 className="mt-4 text-5xl leading-[0.92] sm:text-6xl">{title}</h2>
             <p className="mt-4 max-w-lg text-lg text-white/65">{text}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/contact" className="btn-primary group !px-6 !py-3.5">
+            {/* Mobile: full-width quote button, then Call + WhatsApp side by side. sm+: one row. */}
+            <div className="mt-8 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
+              <Link href="/contact" className="btn-primary group col-span-2 justify-center !px-6 !py-3.5">
                 Request a quote
                 <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
-              <a href={site.phoneHref} className="btn-ghost-light !px-5 !py-3.5">
-                <Phone className="size-4" /> {site.phone}
+              <a href={site.phoneHref} aria-label={`Call ${site.phone}`} className="btn-ghost-light justify-center !px-5 !py-3.5 ring-1 ring-white/10">
+                <Phone className="size-4" />
+                <span className="sm:hidden">Call us</span>
+                <span className="hidden sm:inline">{site.phone}</span>
               </a>
               <a
                 href={whatsappLink("Hi Blumark Industries, I'd like a quote.")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-ghost-light !px-5 !py-3.5"
+                className="btn-ghost-light justify-center !px-5 !py-3.5 ring-1 ring-white/10"
               >
-                <WhatsAppIcon className="size-4" /> WhatsApp
+                <WhatsAppIcon className="size-4 text-[#25D366]" /> WhatsApp
               </a>
             </div>
           </div>

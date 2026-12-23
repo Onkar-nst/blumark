@@ -86,7 +86,7 @@ export default function Catalog({
               <h2 className="text-4xl leading-none text-ink sm:text-5xl">{cat.name}</h2>
               <Link
                 href={`/contact?product=${encodeURIComponent(cat.name)}`}
-                className="btn-outline shrink-0 !py-2 !text-sm"
+                className="btn-outline hidden shrink-0 !py-2 !text-sm sm:inline-flex"
               >
                 Ask for a quote
               </Link>

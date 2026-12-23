@@ -71,6 +71,9 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* = sticky navbar height (72px + 1px border). Page changes and #anchor jumps then land
+       just below the navbar instead of hiding the top of the page behind it. */
+    scroll-padding-top: 73px;
     -webkit-tap-highlight-color: transparent;
   }
   body {

@@ -9,7 +9,7 @@ export default function ProductEnquiry({ product }: { product: Product }) {
       <LeadForm
         source={product.slug}
         enquiry
-        title={`Enquire about the ${name}`}
+        title={<>Enquire about the <span className="whitespace-nowrap">{name}</span></>}
         text="Share your details and our team will get back to you with pricing, availability and the right configuration for your site."
         cta="Send enquiry"
         pendingText="Sending…"

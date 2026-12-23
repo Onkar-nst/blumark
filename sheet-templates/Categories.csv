@@ -1,5 +1,7 @@
 id,name,short,tagline,description,cover_image,cutout_image,features,active
-forklifts,Forklifts,Forklifts,Lithium-ion electric forklifts from 2 to 5 T.,"Lithium-ion electric forklifts from 2 to 5 tons, for warehouses, factories and yards.",/images/forklifts/blu-fe30.jpg,/images/forklifts/blu-fe30.jpg,,TRUE
-pallet-trucks,Pallet Trucks,Pallet Trucks,Hand pallet trucks from 2 to 5 T.,"Heavy-duty hand pallet trucks from 2 to 5 tons, for moving pallets quickly and safely.",/images/products/hand-pallet-1.webp,/images/products/cut-standard-pallet.webp,"Heavy-duty build
+forklifts,Forklifts,Forklifts,Lithium-ion electric forklifts from 2 to 5 T.,"Lithium-ion electric forklifts from 2 to 5 tons, for warehouses, factories and yards.",/images/forklifts/blu-fe30.jpg,/images/forklifts/blu-fe30.jpg,"Lithium-ion battery
+Zero emissions
+Low maintenance",TRUE
+pallet-trucks,Pallet Trucks,Pallet Trucks,Hand pallet trucks from 2 to 5 T.,"Heavy-duty hand pallet trucks from 2 to 5 tons, for moving pallets quickly and safely.",/images/products/pallet-trucks-cover.webp,/images/products/cut-standard-pallet.webp,"Heavy-duty build
 Smooth steering
 High load capacity",TRUE
