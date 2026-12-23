@@ -317,7 +317,7 @@ function parseProducts(grid: string[][], categories: Category[]): Product[] | nu
     let images = parseImages(
       pick(row, "images", "image", "image_url", "pdp_images"),
       pick(row, "image_captions", "captions"),
-    );
+    ).filter((img, i, all) => all.findIndex((o) => o.src === img.src) === i); // same photo pasted twice → show once
     if (images.length === 0) {
       images = [{ src: catObj?.cover || "/images/site/products-hero.webp" }];
     }
@@ -393,7 +393,9 @@ async function fetchSheetTabCsv(sheetId: string, tabName: string): Promise<strin
  */
 export async function getCatalog(): Promise<CatalogData> {
   "use cache";
-  cacheLife({ stale: 60, revalidate: 300, expire: 3600 });
+  // stale must be >= 300s (Next's MIN_SHELL_STALE): shorter values keep the catalog out of every page's
+  // prerendered shell and flood the dev console with "URL data during prerendering" insights.
+  cacheLife({ stale: 300, revalidate: 300, expire: 3600 });
   cacheTag("catalog");
 
   const sheetInput =

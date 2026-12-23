@@ -11,6 +11,10 @@ import { filterProductsByCategory, getCatalog } from "@/lib/catalog";
 import { site, whatsappLink } from "@/data/site";
 import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 
+// Every product page is prebuilt (generateStaticParams), so waiting for it on navigation is quick.
+// Letting it block avoids a skeleton flash and the dev-only "URL data outside <Suspense>" insight.
+export const instant = false;
+
 export async function generateStaticParams() {
   const { products } = await getCatalog();
   return products.map((p) => ({ slug: p.slug }));
