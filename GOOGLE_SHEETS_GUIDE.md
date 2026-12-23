@@ -9,18 +9,28 @@ When `GOOGLE_SHEET_URL` is not set yet, the site automatically uses the built-in
 ## 1. Client Setup (One-time)
 
 1. Create a new **Google Sheet**.
-2. Create two tabs named exactly:
-   - `Categories`
-   - `Products`
-3. Import the starter CSV files from `sheet-templates/` into those two tabs (`File → Import → Upload`):
-   - `sheet-templates/Categories.csv` → `Categories` tab
-   - `sheet-templates/Products.csv` → `Products` tab
+2. `File → Import → Upload` the file `sheet-templates/Blumark-Website-Catalog.xlsx` and choose **Replace spreadsheet**.
+   This creates all three tabs at once: `Categories`, `Products` and `How to edit`.
+   (The same data is also in `sheet-templates/Categories.csv` and `sheet-templates/Products.csv` if you prefer to import tab by tab.)
+3. Check the tabs are named exactly `Categories` and `Products`. The website ignores any other tab.
 4. **Share the Google Sheet** (`Share` button at top right):
    - Under **General access**, set to **Anyone with the link → Viewer**.
 5. **For images & brochure PDFs in Google Drive**:
    - Upload images or PDFs into a Google Drive folder.
    - Set **General access** on the folder (or files) to **Anyone with the link → Viewer**.
    - Copy the normal Google Drive link (e.g. `https://drive.google.com/file/d/.../view?usp=sharing`) and paste it directly into the Sheet — the website converts Drive links automatically.
+
+---
+
+### Model switcher on product pages
+Each product page shows a **Choose model** row with one button for every product in the same category
+(for example all 6 forklifts on every forklift page). The button text is the product's `model` column,
+so fill in `model` for every product. The buttons follow the row order in the `Products` tab.
+
+### Preview the sheet locally before uploading
+Set `GOOGLE_SHEET_LOCAL_DIR` to a folder containing `Categories.csv` and `Products.csv`
+(for example `GOOGLE_SHEET_LOCAL_DIR=./sheet-templates npx next dev`). The site then reads those files instead of Google.
+Use this only on your machine — never set it in Vercel.
 
 ---
 

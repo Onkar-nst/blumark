@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { cacheLife, cacheTag } from "next/cache";
 import {
   categories as fallbackCategories,
@@ -360,7 +362,18 @@ function parseProducts(grid: string[][], categories: Category[]): Product[] | nu
 }
 
 async function fetchSheetTabCsv(sheetId: string, tabName: string): Promise<string[][] | null> {
-  const url = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(tabName)}`;
+  // Dev preview: read <dir>/<Tab>.csv instead of Google (set GOOGLE_SHEET_LOCAL_DIR in .env.local only).
+  const localDir = process.env.GOOGLE_SHEET_LOCAL_DIR;
+  if (localDir) {
+    try {
+      return parseCsv(await readFile(path.join(localDir, `${tabName}.csv`), "utf8"));
+    } catch {
+      return null;
+    }
+  }
+
+  // headers=1: without it Google guesses the header rows and can merge data rows into it when every column is text.
+  const url = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(tabName)}`;
   const res = await fetch(url, { cache: "no-store" });
   if (!res.ok) return null;
 
@@ -387,7 +400,7 @@ export async function getCatalog(): Promise<CatalogData> {
     process.env.GOOGLE_SHEET_URL ||
     process.env.GOOGLE_SHEET_ID ||
     "";
-  const sheetId = extractGoogleSheetId(sheetInput);
+  const sheetId = process.env.GOOGLE_SHEET_LOCAL_DIR ? "local" : extractGoogleSheetId(sheetInput);
 
   if (!sheetId) {
     return {

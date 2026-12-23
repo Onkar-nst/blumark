@@ -84,6 +84,36 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
           </div>
           <p className="mt-6 text-lg leading-relaxed text-muted">{p.description}</p>
 
+          {/* Model switcher: every product in this category, like picking a variant on a shop page */}
+          {siblings.length > 1 && (
+            <div className="mt-8">
+              <p className="text-sm font-medium text-muted">
+                Choose model <span className="text-ink/40">· {siblings.length} in {cat.short}</span>
+              </p>
+              <nav aria-label={`${cat.short} models`} className="mt-2 flex flex-wrap gap-2">
+                {siblings.map((s) => {
+                  const current = s.slug === p.slug;
+                  return (
+                    <Link
+                      key={s.slug}
+                      href={`/products/${s.slug}`}
+                      scroll={false}
+                      aria-current={current ? "page" : undefined}
+                      title={s.name}
+                      className={`rounded-md px-4 py-2.5 text-sm font-semibold transition-colors ${
+                        current
+                          ? "bg-ink text-white"
+                          : "bg-soft text-ink/70 ring-1 ring-line hover:text-ink hover:ring-ink/30"
+                      }`}
+                    >
+                      {s.model ?? s.name}
+                    </Link>
+                  );
+                })}
+              </nav>
+            </div>
+          )}
+
           {/* Key figures */}
           <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-lg bg-line ring-1 ring-line">
             {p.highlights.map((h) => (

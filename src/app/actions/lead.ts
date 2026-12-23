@@ -36,7 +36,7 @@ export async function submitLead(_prev: LeadState, form: FormData): Promise<Lead
 
   try {
     await sendEnquiryEmail({
-      heading: "New Product / Brochure Enquiry",
+      heading: "New Product Enquiry",
       subject: `Enquiry (${values.source || "Website"}): ${values.interest} — ${values.name}`,
       replyToName: values.name,
       replyToEmail: values.email,
