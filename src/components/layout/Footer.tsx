@@ -16,9 +16,6 @@ export default async function Footer() {
       <div className="container-x grid grid-cols-2 gap-x-6 gap-y-10 py-12 lg:grid-cols-[1.5fr_1fr_1fr_1.3fr]">
         <div className="col-span-2 text-center sm:col-span-1 sm:text-left">
           <Logo light />
-          <p className="mx-auto mt-5 max-w-xs leading-relaxed sm:mx-0">
-            Pallet trucks, stackers, order pickers and scissor lifts. Based in Mumbai, supplying across India.
-          </p>
         </div>
 
         <div>

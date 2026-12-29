@@ -13,7 +13,6 @@ export const site = {
     line2: "Saibaba Nagar, Kandivli (W)",
     city: "Mumbai - 400101",
   },
-  mapQuery: "Vrindavan CHS, Saibaba Nagar, Kandivli West, Mumbai 400101",
 };
 
 export const navLinks = [

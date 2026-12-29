@@ -8,6 +8,7 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import CtaBand from "@/components/ui/CtaBand";
 import ProductEnquiry from "@/components/product/ProductEnquiry";
 import { filterProductsByCategory, getCatalog } from "@/lib/catalog";
+import type { Product } from "@/data/products";
 import { site, whatsappLink } from "@/data/site";
 import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 
@@ -37,6 +38,16 @@ const assurances = [
   { icon: Truck, text: "Delivery across India" },
 ];
 
+/**
+ * BLU-FE forklifts come in two sizes: up to FE35 and FE45 upwards. The model tabs only offer
+ * models of the same size. Every other product has no size group, so its tabs show the full category.
+ */
+function sizeGroup(product: Product): "small" | "large" | null {
+  const size = product.model?.match(/^BLU-FE(\d+)/i)?.[1];
+  if (!size) return null;
+  return Number(size) <= 35 ? "small" : "large";
+}
+
 export default async function ProductPage({ params }: PageProps<"/products/[slug]">) {
   const [{ slug }, { categories, products }] = await Promise.all([params, getCatalog()]);
   const p = products.find((item) => item.slug === slug);
@@ -48,6 +59,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
     short: p.category,
   };
   const siblings = filterProductsByCategory(products, p.category);
+  const variants = siblings.filter((x) => sizeGroup(x) === sizeGroup(p));
   const idx = siblings.findIndex((x) => x.slug === p.slug);
   const prev = siblings[(idx - 1 + siblings.length) % siblings.length];
   const next = siblings[(idx + 1) % siblings.length];
@@ -88,14 +100,14 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
           </div>
           <p className="mt-6 text-lg leading-relaxed text-muted">{p.description}</p>
 
-          {/* Model switcher: every product in this category, like picking a variant on a shop page */}
-          {siblings.length > 1 && (
+          {/* Model switcher: products of the same size group, like picking a variant on a shop page */}
+          {variants.length > 1 && (
             <div className="mt-8">
               <p className="text-sm font-medium text-muted">
-                Choose model <span className="text-ink/40">· {siblings.length} in {cat.short}</span>
+                Choose model <span className="text-ink/40">· {variants.length} models</span>
               </p>
               <nav aria-label={`${cat.short} models`} className="mt-2 flex flex-wrap gap-2">
-                {siblings.map((s) => {
+                {variants.map((s) => {
                   const current = s.slug === p.slug;
                   return (
                     <Link

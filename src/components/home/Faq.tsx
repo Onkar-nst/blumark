@@ -4,24 +4,20 @@ import SectionHeading from "@/components/ui/SectionHeading";
 
 const faqs = [
   {
-    q: "Can you change the specifications of a machine?",
-    a: "Yes. Customized specifications are accepted on most models, for example fork length, fork width, lift height or capacity. Tell us your requirement and we'll confirm what's possible.",
+    q: "What types of material handling equipment do you offer?",
+    a: "We offer a comprehensive range of material handling equipment, including electric and diesel forklifts, reach trucks, pallet trucks, stackers, scissor lifts and other warehouse equipment. We also provide customized solutions based on your operational requirements.",
   },
   {
-    q: "Do you rent forklifts and equipment?",
-    a: "Yes. Along with sales, we offer short and long-term rental of forklifts and warehouse equipment. Tell us the machine and the period you need it for.",
+    q: "Why should I choose Blumark Industries?",
+    a: "With over 50 years of industry experience, Blumark Industries combines technical expertise, quality equipment and dependable after-sales support. We focus on delivering reliable, cost-effective material handling solutions backed by experienced service teams and customer-focused support.",
   },
   {
-    q: "Do you deliver outside Mumbai?",
-    a: "Yes. We're based in Kandivli (W), Mumbai and supply customers across India.",
+    q: "How quickly can you arrange spare parts when our equipment breaks down?",
+    a: "We understand that every hour of equipment downtime affects productivity. With our spare parts network and technical team, we work towards prompt identification and sourcing of required components, helping minimize waiting time and restore operations faster.",
   },
   {
-    q: "Some products say “specs on request”. Why?",
-    a: "For those models the final specification depends on your load, lift height and application, so we share the exact details once we know what you need.",
-  },
-  {
-    q: "Manual, semi-electric or full electric: which should I choose?",
-    a: "It depends on how often the machine is used, how heavy the loads are and how high you lift. Light, occasional use usually suits manual; frequent or high lifting suits electric. We're happy to advise.",
+    q: "Can Blumark manage the maintenance of our entire forklift fleet, even if it includes different brands?",
+    a: "Absolutely. We offer multi-brand maintenance and fleet management solutions, allowing businesses to manage different makes and models through one service partner. This simplifies maintenance coordination, spare parts procurement, service planning and equipment management.",
   },
 ];
 

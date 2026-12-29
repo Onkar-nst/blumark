@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import type { Product } from "@/data/products";
+import { skipOptimizer } from "@/lib/images";
 
 export default function Gallery({ product }: { product: Product }) {
   const [active, setActive] = useState(0);
@@ -19,7 +20,7 @@ export default function Gallery({ product }: { product: Product }) {
           alt={img.caption ?? product.name}
           fill
           preload
-          unoptimized={img.src.startsWith("http")}
+          unoptimized={skipOptimizer(img.src)}
           sizes="(min-width: 1024px) 620px, 100vw"
           className={`animate-swap ${fill(active) ? "object-cover" : "object-contain p-6 mix-blend-multiply sm:p-10"}`}
         />
@@ -48,7 +49,7 @@ export default function Gallery({ product }: { product: Product }) {
                 src={im.src}
                 alt=""
                 fill
-                unoptimized={im.src.startsWith("http")}
+                unoptimized={skipOptimizer(im.src)}
                 sizes="120px"
                 className={fill(i) ? "object-cover" : "object-contain p-2 mix-blend-multiply"}
               />

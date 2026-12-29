@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { Product } from "@/data/products";
+import { skipOptimizer } from "@/lib/images";
 
 export default function ProductCard({ product }: { product: Product }) {
   const highlights = product.highlights.slice(0, 2);
@@ -16,7 +17,7 @@ export default function ProductCard({ product }: { product: Product }) {
           src={mainSrc}
           alt={product.name}
           fill
-          unoptimized={mainSrc.startsWith("http")}
+          unoptimized={skipOptimizer(mainSrc)}
           sizes="(min-width: 1280px) 300px, (min-width: 640px) 45vw, 100vw"
           className={`transition-transform duration-500 group-hover:scale-105 ${
             product.photo ? "object-cover" : "object-contain p-4 mix-blend-multiply"

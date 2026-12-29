@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { getCatalog } from "@/lib/catalog";
+import { skipOptimizer } from "@/lib/images";
 
 // Home page: product CATEGORIES only (no individual products). Each card opens that category
 // on the Products page. Equal photo cards: 2 per row (3 per row on large screens if the sheet
@@ -36,7 +37,7 @@ export default async function CategoryShowcase() {
                 src={c.cover}
                 alt={`Blumark ${c.name}`}
                 fill
-                unoptimized={c.cover.startsWith("http")}
+                unoptimized={skipOptimizer(c.cover)}
                 sizes="(min-width: 768px) 50vw, 100vw"
                 className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
               />

@@ -12,8 +12,6 @@ export const metadata: Metadata = {
     "Get in touch with Blumark Industries, Kandivli (W), Mumbai. Call +91 7304935736 or email sales@blumarkindustries.in for quotes on material handling equipment.",
 };
 
-const mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.mapQuery)}`;
-
 async function FormFromParams({
   searchParams,
   productOptions,
@@ -46,7 +44,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
           <FormFromParams searchParams={searchParams} productOptions={productOptions} />
         </Suspense>
 
-        <div className="space-y-6">
+        <div>
           <ul className="space-y-5 rounded-lg bg-surface p-6">
             <li className="flex gap-3">
               <Phone className="mt-0.5 size-5 shrink-0 text-brand" />
@@ -71,9 +69,6 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
                   <br />
                   {site.address.line2}, {site.address.city}
                 </p>
-                <a href={mapsLink} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-sm font-medium text-brand hover:underline">
-                  Open in Google Maps
-                </a>
               </div>
             </li>
             <li className="flex gap-3">
@@ -84,16 +79,6 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
               </div>
             </li>
           </ul>
-
-          <div className="relative h-72 overflow-hidden rounded-lg bg-surface">
-            <iframe
-              title="Blumark Industries location"
-              src={`https://www.google.com/maps?q=${encodeURIComponent(site.mapQuery)}&output=embed`}
-              className="absolute inset-0 size-full"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
-          </div>
         </div>
       </section>
     </>
