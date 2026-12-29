@@ -1,4 +1,4 @@
-slug,category,name,type,model,description,images,photo,highlight_1_label,highlight_1_value,highlight_2_label,highlight_2_value,specs,features,brochure_url,on_request,active
+slug,category,name,type,model,description,images,photo,highlight_1_label,highlight_1_value,highlight_2_label,highlight_2_value,specs,features,brochure_url,on_request,active,model_group
 blu-fe20,forklifts,BLU-FE20 Lithium-ion Forklift,2.0 T · Lithium-ion,BLU-FE20,"A 2.0-ton lithium-ion electric forklift with a 2,000 kg rated capacity and 3,000 mm lifting height. It runs on an 80 V / 304 Ah lithium battery with a 14 kW drive motor and travels at up to 18 km/h.",/images/forklifts/blu-fe30.jpg,TRUE,Rated capacity,"2,000 kg",Lifting height,"3,000 mm","Power type: Lithium-ion
 Rated capacity: 2000 kg
 Load centre: 500 mm
@@ -25,7 +25,7 @@ Lithium battery (voltage / capacity): 80 V / 304 Ah
 Drive motor: 14 kW
 Lift motor: 18 kW
 Operating pressure: 18.5 MPa
-Max drawbar pull: 16.4 kN",,,FALSE,TRUE
+Max drawbar pull: 16.4 kN",,,FALSE,TRUE,forklift-red
 blu-fe25,forklifts,BLU-FE25 Lithium-ion Forklift,2.5 T · Lithium-ion,BLU-FE25,"A 2.5-ton lithium-ion electric forklift with a 2,500 kg rated capacity and 3,000 mm lifting height. It runs on an 80 V / 346 Ah lithium battery with a 14 kW drive motor and travels at up to 18 km/h.",/images/forklifts/blu-fe30.jpg,TRUE,Rated capacity,"2,500 kg",Lifting height,"3,000 mm","Power type: Lithium-ion
 Rated capacity: 2500 kg
 Load centre: 500 mm
@@ -52,7 +52,7 @@ Lithium battery (voltage / capacity): 80 V / 346 Ah
 Drive motor: 14 kW
 Lift motor: 18 kW
 Operating pressure: 18.5 MPa
-Max drawbar pull: 16.4 kN",,,FALSE,TRUE
+Max drawbar pull: 16.4 kN",,,FALSE,TRUE,forklift-red
 blu-fe30,forklifts,BLU-FE30 Lithium-ion Forklift,3.0 T · Lithium-ion,BLU-FE30,"A 3.0-ton lithium-ion electric forklift with a 3,000 kg rated capacity and 3,000 mm lifting height. It runs on an 80 V / 404 Ah lithium battery with a 17 kW drive motor and travels at up to 18 km/h.",/images/forklifts/blu-fe30.jpg,TRUE,Rated capacity,"3,000 kg",Lifting height,"3,000 mm","Power type: Lithium-ion
 Rated capacity: 3000 kg
 Load centre: 500 mm
@@ -79,7 +79,7 @@ Lithium battery (voltage / capacity): 80 V / 404 Ah
 Drive motor: 17 kW
 Lift motor: 22 kW
 Operating pressure: 18.5 MPa
-Max drawbar pull: 21.6 kN",,,FALSE,TRUE
+Max drawbar pull: 21.6 kN",,,FALSE,TRUE,forklift-red
 blu-fe35,forklifts,BLU-FE35 Lithium-ion Forklift,3.5 T · Lithium-ion,BLU-FE35,"A 3.5-ton lithium-ion electric forklift with a 3,500 kg rated capacity and 3,000 mm lifting height. It runs on an 80 V / 404 Ah lithium battery with a 17 kW drive motor and travels at up to 18 km/h.",/images/forklifts/blu-fe30.jpg,TRUE,Rated capacity,"3,500 kg",Lifting height,"3,000 mm","Power type: Lithium-ion
 Rated capacity: 3500 kg
 Load centre: 500 mm
@@ -106,7 +106,7 @@ Lithium battery (voltage / capacity): 80 V / 404 Ah
 Drive motor: 17 kW
 Lift motor: 22 kW
 Operating pressure: 18.5 MPa
-Max drawbar pull: 21.6 kN",,,FALSE,TRUE
+Max drawbar pull: 21.6 kN",,,FALSE,TRUE,forklift-red
 blu-fe45,forklifts,BLU-FE45 Lithium-ion Forklift,4.5 T · Lithium-ion,BLU-FE45,"A 4.5-ton lithium-ion electric forklift with a 4,500 kg rated capacity and 3,000 mm lifting height. It runs on a 78.6 V / 500 Ah lithium battery with a 20 kW drive motor and travels at up to 18 km/h.",/images/forklifts/lithium-forklift-3-4-5t.jpg,TRUE,Rated capacity,"4,500 kg",Lifting height,"3,000 mm","Power type: Lithium-ion
 Rated capacity: 4500 kg
 Load centre: 500 mm
@@ -132,7 +132,7 @@ Lithium battery (voltage / capacity): 78.6 V / 500 Ah
 Drive motor: 20 kW
 Lift motor: 30 kW
 Operating pressure: 19 MPa
-Max drawbar pull: 35 kN",,,FALSE,TRUE
+Max drawbar pull: 35 kN",,,FALSE,TRUE,forklift-blue
 blu-fe50s,forklifts,BLU-FE50S Lithium-ion Forklift,5.0 T · Lithium-ion,BLU-FE50S,"A 5.0-ton lithium-ion electric forklift with a 5,000 kg rated capacity and 3,000 mm lifting height. It runs on a 78.6 V / 500 Ah lithium battery with a 20 kW drive motor and travels at up to 18 km/h.",/images/forklifts/lithium-forklift-5-8t.jpg,TRUE,Rated capacity,"5,000 kg",Lifting height,"3,000 mm","Power type: Lithium-ion
 Rated capacity: 5000 kg
 Load centre: 500 mm
@@ -158,7 +158,7 @@ Lithium battery (voltage / capacity): 78.6 V / 500 Ah
 Drive motor: 20 kW
 Lift motor: 30 kW
 Operating pressure: 19 MPa
-Max drawbar pull: 35 kN",,,FALSE,TRUE
+Max drawbar pull: 35 kN",,,FALSE,TRUE,forklift-blue
 blu-hp20,pallet-trucks,BLU-HP20 Hand Pallet Truck,2.0 T · Hand pallet,BLU-HP20,"A manual hand pallet truck with a 2,000 kg rated capacity and 1150 mm or 1220 mm forks, for everyday pallet moving in warehouses, factories and stores. Service weight 70 kg.",/images/products/hand-pallet-1.webp,FALSE,Rated capacity,"2,000 kg",Fork length,1150 / 1220 mm,"Rated capacity: 2000 kg
 Min fork height: 85 mm
 Max fork height: 195 mm
@@ -168,7 +168,7 @@ Single fork width: 160 mm
 Overall width of forks: 550/685 mm
 Fork wheel: 80 × 70 mm
 Steering wheel: 180 × 50 mm
-Service weight: 70 kg",,,FALSE,TRUE
+Service weight: 70 kg",,,FALSE,TRUE,pallet-hand
 blu-hp25,pallet-trucks,BLU-HP25 Hand Pallet Truck,2.5 T · Hand pallet,BLU-HP25,"A manual hand pallet truck with a 2,500 kg rated capacity and 1150 mm or 1220 mm forks, for everyday pallet moving in warehouses, factories and stores. Service weight 70 kg.",/images/products/hand-pallet-2.webp,FALSE,Rated capacity,"2,500 kg",Fork length,1150 / 1220 mm,"Rated capacity: 2500 kg
 Min fork height: 85 mm
 Max fork height: 195 mm
@@ -178,7 +178,7 @@ Single fork width: 160 mm
 Overall width of forks: 550/685 mm
 Fork wheel: 80 × 70 mm
 Steering wheel: 180 × 50 mm
-Service weight: 70 kg",,,FALSE,TRUE
+Service weight: 70 kg",,,FALSE,TRUE,pallet-hand
 blu-hp30,pallet-trucks,BLU-HP30 Hand Pallet Truck,3.0 T · Hand pallet,BLU-HP30,"A manual hand pallet truck with a 3,000 kg rated capacity and 1150 mm or 1220 mm forks, for everyday pallet moving in warehouses, factories and stores. Service weight 70 kg.",/images/products/hand-pallet-3.webp,FALSE,Rated capacity,"3,000 kg",Fork length,1150 / 1220 mm,"Rated capacity: 3000 kg
 Min fork height: 85 mm
 Max fork height: 195 mm
@@ -188,7 +188,7 @@ Single fork width: 160 mm
 Overall width of forks: 550/685 mm
 Fork wheel: 80 × 70 mm
 Steering wheel: 180 × 50 mm
-Service weight: 70 kg",,,FALSE,TRUE
+Service weight: 70 kg",,,FALSE,TRUE,pallet-hand
 blu-hp50,pallet-trucks,BLU-HP50 Hand Pallet Truck,5.0 T · Hand pallet,BLU-HP50,"A manual hand pallet truck with a 5,000 kg rated capacity and 1220 mm forks, for everyday pallet moving in warehouses, factories and stores. Service weight 125 kg.",/images/products/heavy-duty-pallet.webp,FALSE,Rated capacity,"5,000 kg",Fork length,1220 mm,"Rated capacity: 5000 kg
 Min fork height: 85 mm
 Max fork height: 3000 mm
@@ -196,4 +196,4 @@ Fork length: 1220 mm
 Fork thickness: 6 mm
 Single fork width: 160 mm
 Overall width of forks: 685 mm
-Service weight: 125 kg",,,FALSE,TRUE
+Service weight: 125 kg",,,FALSE,TRUE,pallet-hand

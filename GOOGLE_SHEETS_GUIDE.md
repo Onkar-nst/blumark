@@ -23,9 +23,15 @@ When `GOOGLE_SHEET_URL` is not set yet, the site automatically uses the built-in
 ---
 
 ### Model switcher on product pages
-Each product page shows a **Choose model** row with one button for every product in the same category
-(for example all 6 forklifts on every forklift page). The button text is the product's `model` column,
-so fill in `model` for every product. The buttons follow the row order in the `Products` tab.
+The `model_group` column in the `Products` tab decides which products appear together under **Choose model**:
+
+- **Same word** (e.g. `forklift-blue`) in the same category: those products are shown together.
+- **Blank**: that product has no **Choose model** row.
+- **New group**: type the same new word in 2 or more products. A group with only one product shows no row.
+
+The group word is never shown on the website. The button text is the product's `model` column, so fill that in too.
+The buttons follow the row order in the `Products` tab. If `model_group` is blank for *every* product, the site uses
+its built-in rule instead (BLU-FE models up to 35 together, above 35 together, other categories all together).
 
 ### Preview the sheet locally before uploading
 Set `GOOGLE_SHEET_LOCAL_DIR` to a folder containing `Categories.csv` and `Products.csv`
@@ -75,6 +81,7 @@ Redeploy once after adding the environment variable.
 | `name` | Yes | Product title. |
 | `type` | No | Badge label (e.g. `3.0 T · Lithium-ion`). |
 | `model` | No | Optional model code (e.g. `BLU-FE30`). |
+| `model_group` | No | Products with the same word are shown together under **Choose model**. Blank = no **Choose model** row. |
 | `description` | No | Product overview paragraph. |
 | `images` | No | One Google Drive link per line. First image is the main PDP image; add optional caption via `URL | Caption`. |
 | `photo` | No | `TRUE` for real-world scene photos (fills frame); `FALSE` for white-background cutouts. |

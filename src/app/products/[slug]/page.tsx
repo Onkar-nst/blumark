@@ -39,7 +39,18 @@ const assurances = [
 ];
 
 /**
- * BLU-FE forklifts come in two sizes: up to FE35 and FE45 upwards. The model tabs only offer
+ * Products offered together under "Choose model". The sheet's `model_group` column decides: same group =
+ * shown together, blank = no switcher. While no product has a group yet, fall back to the size rule below.
+ */
+function modelVariants(product: Product, siblings: Product[], all: Product[]): Product[] {
+  if (all.some((x) => x.modelGroup)) {
+    return product.modelGroup ? siblings.filter((x) => x.modelGroup === product.modelGroup) : [];
+  }
+  return siblings.filter((x) => sizeGroup(x) === sizeGroup(product));
+}
+
+/**
+ * Fallback when the sheet has no model groups. BLU-FE forklifts come in two sizes: up to FE35 and FE45 upwards. The model tabs only offer
  * models of the same size. Every other product has no size group, so its tabs show the full category.
  */
 function sizeGroup(product: Product): "small" | "large" | null {
@@ -59,7 +70,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
     short: p.category,
   };
   const siblings = filterProductsByCategory(products, p.category);
-  const variants = siblings.filter((x) => sizeGroup(x) === sizeGroup(p));
+  const variants = modelVariants(p, siblings, products);
   const idx = siblings.findIndex((x) => x.slug === p.slug);
   const prev = siblings[(idx - 1 + siblings.length) % siblings.length];
   const next = siblings[(idx + 1) % siblings.length];
@@ -100,7 +111,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
           </div>
           <p className="mt-6 text-lg leading-relaxed text-muted">{p.description}</p>
 
-          {/* Model switcher: products of the same size group, like picking a variant on a shop page */}
+          {/* Model switcher: products of the same model group, like picking a variant on a shop page */}
           {variants.length > 1 && (
             <div className="mt-8">
               <p className="text-sm font-medium text-muted">

@@ -312,6 +312,8 @@ function parseProducts(grid: string[][], categories: Category[]): Product[] | nu
     const catObj = categories.find((c) => c.id === category);
     const type = pick(row, "type", "subtitle", "power_type") || catObj?.short || "Industrial Equipment";
     const model = pick(row, "model", "model_code") || undefined;
+    // slugify: "Forklift Blue" and "forklift-blue" count as the same group
+    const modelGroup = slugify(pick(row, "model_group")) || undefined;
     const description = pick(row, "description", "desc") || name;
 
     let images = parseImages(
@@ -344,6 +346,7 @@ function parseProducts(grid: string[][], categories: Category[]): Product[] | nu
       name,
       type,
       model,
+      modelGroup,
       description,
       images,
       highlights: [

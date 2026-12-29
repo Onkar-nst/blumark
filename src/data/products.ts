@@ -19,6 +19,8 @@ export type Product = {
   name: string;
   type: string;
   model?: string;
+  /** Products in a category with the same group are offered together under "Choose model". */
+  modelGroup?: string;
   description: string;
   images: { src: string; caption?: string }[];
   highlights: Spec[];
