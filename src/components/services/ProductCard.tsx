@@ -46,7 +46,7 @@ export default function ProductCard({ product }: { product: Product }) {
             {highlights.map((s) => (
               <div key={s.label} className="min-w-0">
                 <dt className="text-muted">{s.label}</dt>
-                <dd className="truncate font-semibold text-ink" title={s.value}>{s.value}</dd>
+                <dd className="font-semibold text-ink">{s.value}</dd>
               </div>
             ))}
           </dl>

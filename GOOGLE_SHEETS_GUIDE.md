@@ -33,6 +33,11 @@ The group word is never shown on the website. The button text is the product's `
 The buttons follow the row order in the `Products` tab. If `model_group` is blank for *every* product, the site uses
 its built-in rule instead (BLU-FE models up to 35 together, above 35 together, other categories all together).
 
+### Hand Pallet Truck card
+On the Products page, rows with `model_group` = `pallet-hand` appear as **one** card called "Hand Pallet Truck", with
+capacity and fork length shown from the smallest value to the largest. Each model keeps its own page and
+**Choose model** buttons.
+
 ### Preview the sheet locally before uploading
 Set `GOOGLE_SHEET_LOCAL_DIR` to a folder containing `Categories.csv` and `Products.csv`
 (for example `GOOGLE_SHEET_LOCAL_DIR=./sheet-templates npx next dev`). The site then reads those files instead of Google.

@@ -4,6 +4,7 @@ import PageHero from "@/components/ui/PageHero";
 import Catalog from "@/components/services/Catalog";
 import { redirect } from "next/navigation";
 import { getCatalog } from "@/lib/catalog";
+import { listingProducts } from "@/lib/listingProducts";
 
 export const metadata: Metadata = {
   title: "Products",
@@ -23,7 +24,7 @@ async function CatalogFromParams({ searchParams }: { searchParams: PageProps<"/s
   if (typeof sp.product === "string" && products.some((p) => p.slug === sp.product)) {
     redirect(`/products/${sp.product}`);
   }
-  return <Catalog key={category} categories={categories} products={products} initialCategory={category} />;
+  return <Catalog key={category} categories={categories} products={listingProducts(products)} initialCategory={category} />;
 }
 
 export default async function ServicesPage({ searchParams }: PageProps<"/services">) {
@@ -38,7 +39,7 @@ export default async function ServicesPage({ searchParams }: PageProps<"/service
         text="Sales, rental and service. Pick a category to see the models we offer, open any machine for photos and full specifications, or ask us for a quote."
       />
 
-      <Suspense fallback={<Catalog categories={categories} products={products} initialCategory={defaultCategory} />}>
+      <Suspense fallback={<Catalog categories={categories} products={listingProducts(products)} initialCategory={defaultCategory} />}>
         <CatalogFromParams searchParams={searchParams} />
       </Suspense>
 

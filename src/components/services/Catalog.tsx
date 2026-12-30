@@ -29,6 +29,8 @@ export default function Catalog({
   const cat = categories.find((c) => c.id === active) ?? categories[0];
   const activeId = cat?.id ?? active;
   const productsBy = (id: CategoryId) => products.filter((p) => p.category === id);
+  // One card can stand for several models (e.g. Hand Pallet Truck), so count models, not cards.
+  const modelCount = (id: CategoryId) => productsBy(id).reduce((n, p) => n + (p.modelCount ?? 1), 0);
   const all = productsBy(activeId);
   const list = compact ? all.slice(0, limit) : all;
 
@@ -61,7 +63,7 @@ export default function Catalog({
                 >
                   <span className="lg:hidden">{c.short}</span>
                   <span className="hidden lg:inline">{c.name}</span>
-                  <span className={`text-sm ${isActive ? "text-white/80" : "text-muted"}`}>{productsBy(c.id).length}</span>
+                  <span className={`text-sm ${isActive ? "text-white/80" : "text-muted"}`}>{modelCount(c.id)}</span>
                 </button>
               );
             })}
@@ -98,7 +100,7 @@ export default function Catalog({
           <div className={`flex items-baseline justify-between gap-4 ${compact ? "" : "mt-10"}`}>
             <p className="text-sm text-muted">
               {compact && cat ? `${cat.name} · ` : ""}
-              {all.length} models
+              {modelCount(activeId)} models
             </p>
             {compact && cat && all.length > list.length && (
               <Link

@@ -21,6 +21,8 @@ export type Product = {
   model?: string;
   /** Products in a category with the same group are offered together under "Choose model". */
   modelGroup?: string;
+  /** Set on a Products page card that stands for several models. */
+  modelCount?: number;
   description: string;
   images: { src: string; caption?: string }[];
   highlights: Spec[];
