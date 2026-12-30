@@ -15,7 +15,7 @@ export default function Spotlight() {
       <div className="grid overflow-hidden rounded-lg bg-ink text-white lg:grid-cols-[1.1fr_1fr]">
         <div className="relative min-h-[20rem] bg-white">
           <Image
-            src="/images/forklifts/blu-fe30.jpg"
+            src="/images/forklifts/blu-fe30-yellow.jpg"
             alt="BLU-FE30 3.0 ton lithium-ion electric forklift"
             fill
             sizes="(min-width: 1024px) 640px, 100vw"

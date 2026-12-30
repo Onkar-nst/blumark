@@ -130,7 +130,7 @@ export const products: Product[] = [
     model: "BLU-FE30",
     description:
       "A 3-ton electric forklift with an industrial lithium-ion battery (BYD cells). It charges fully in about 2 hours, works up to 8 hours on a single charge and is IP65 rated for dusty and wet workplaces.",
-    images: [{ src: fk("blu-fe30") }, { src: "/brochures/blu-fe30-p2.jpg", caption: "Salient features" }],
+    images: [{ src: fk("blu-fe30-yellow") }, { src: "/brochures/blu-fe30-p2.jpg", caption: "Salient features" }],
     photo: true,
     highlights: [
       { label: "Rated capacity", value: "3,000 kg" },
