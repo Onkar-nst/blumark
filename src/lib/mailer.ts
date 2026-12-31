@@ -71,47 +71,6 @@ function stripHeaderBreaks(text: string): string {
   return text.replace(/[\r\n]+/g, " ").trim();
 }
 
-type Mail = { to: string; subject: string; text: string; html: string; replyTo?: string };
-
-async function deliver(mail: Mail): Promise<void> {
-  const config = getMailConfig();
-  if (!config.pass) {
-    throw new Error("MAIL_NOT_CONFIGURED");
-  }
-  const transporter = nodemailer.createTransport({
-    host: config.host,
-    port: config.port,
-    secure: config.secure,
-    auth: { user: config.user, pass: config.pass },
-  });
-  await transporter.sendMail({ ...mail, from: `"${site.name}" <${config.user}>` });
-}
-
-/** Login emails: a short message with one button. */
-export async function sendLinkEmail(mail: {
-  to: string;
-  subject: string;
-  name: string;
-  intro: string;
-  button: string;
-  url: string;
-  note: string;
-}): Promise<void> {
-  await deliver({
-    to: mail.to,
-    subject: mail.subject,
-    text: [`Hello ${mail.name},`, "", mail.intro, "", mail.url, "", mail.note, "", site.name].join("\n"),
-    html: `
-    <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;max-width:560px;margin:0 auto;padding:24px;color:#111827;font-size:15px;line-height:1.6;">
-      <p style="margin:0 0 20px;padding-bottom:12px;border-bottom:2px solid #111827;font-weight:700;">${escapeHtml(site.name)}</p>
-      <p>Hello ${escapeHtml(mail.name)},</p>
-      <p>${escapeHtml(mail.intro)}</p>
-      <p style="margin:24px 0;"><a href="${escapeHtml(mail.url)}" style="display:inline-block;background:#0c111d;color:#ffffff;text-decoration:none;padding:12px 22px;border-radius:6px;font-weight:600;">${escapeHtml(mail.button)}</a></p>
-      <p style="font-size:13px;color:#6b7280;">${escapeHtml(mail.note)}</p>
-    </div>`,
-  });
-}
-
 export async function sendEnquiryEmail(payload: EnquiryEmailPayload): Promise<void> {
   const config = getMailConfig();
   if (!config.pass) {

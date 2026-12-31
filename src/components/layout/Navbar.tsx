@@ -44,9 +44,6 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link href="/login" className="btn-outline hidden !px-5 !py-2.5 !text-[14px] sm:inline-flex">
-            Login
-          </Link>
           <Link href="/contact" className="btn-dark hidden !px-5 !py-2.5 !text-[14px] sm:inline-flex">
             Get a quote
           </Link>
@@ -78,7 +75,6 @@ export default function Navbar() {
             ))}
             <div className="mt-4 grid gap-2 pb-2">
               <Link href="/contact" className="btn-dark">Get a quote</Link>
-              <Link href="/login" className="btn-outline">Login</Link>
             </div>
           </nav>
         </div>
