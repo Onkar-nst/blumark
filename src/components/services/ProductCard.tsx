@@ -42,11 +42,11 @@ export default function ProductCard({ product }: { product: Product }) {
         </div>
 
         {highlights.length > 0 && (
-          <dl className="mt-5 grid grid-cols-2 gap-3 border-t border-line pt-4 text-sm">
+          <dl className="mt-5 grid grid-cols-[repeat(2,minmax(max-content,1fr))] gap-3 border-t border-line pt-4 text-sm">
             {highlights.map((s) => (
               <div key={s.label} className="min-w-0">
                 <dt className="text-muted">{s.label}</dt>
-                <dd className="font-semibold text-ink">{s.value}</dd>
+                <dd className="font-semibold whitespace-nowrap text-ink">{s.value}</dd>
               </div>
             ))}
           </dl>

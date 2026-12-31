@@ -7,7 +7,7 @@ const SINGLE_CARD_GROUPS: Record<string, string> = {
 
 const unique = <T,>(items: T[]) => [...new Set(items)];
 
-/** ["2,000 kg", "5,000 kg"] → "2,000 – 5,000 kg"; ["1150 / 1220 mm", "1220 mm"] → "1150 – 1220 mm". */
+/** ["2,000 kg", "5,000 kg"] → "2,000–5,000 kg"; ["1150 / 1220 mm", "1220 mm"] → "1150–1220 mm". */
 function toRange(values: string[]): string {
   const all = unique(values);
   const parsed = all.map((v) => v.match(/^(\d[\d.,]*(?:\s*\/\s*\d[\d.,]*)*)\s*([^\d/]*)$/));
@@ -19,7 +19,7 @@ function toRange(values: string[]): string {
   const numbers = parsed.flatMap((m) => m![1].split("/").map((s) => s.trim())).sort((a, b) => num(a) - num(b));
   const min = numbers[0];
   const max = numbers[numbers.length - 1];
-  return `${num(min) === num(max) ? min : `${min} – ${max}`} ${units[0]}`.trim();
+  return `${num(min) === num(max) ? min : `${min}–${max}`} ${units[0]}`.trim();
 }
 
 function mergeSpecs(rows: Spec[]): Spec[] {
@@ -29,7 +29,7 @@ function mergeSpecs(rows: Spec[]): Spec[] {
   }));
 }
 
-/** "2.0 T · Hand pallet" + "5.0 T · Hand pallet" → "2.0 – 5.0 T · Hand pallet" */
+/** "2.0 T · Hand pallet" + "5.0 T · Hand pallet" → "2.0–5.0 T · Hand pallet" */
 function mergeTypes(types: string[]): string {
   const parts = types.map((t) => t.split(" · "));
   if (parts.some((p) => p.length !== parts[0].length)) return unique(types).join(" / ");
