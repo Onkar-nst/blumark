@@ -1,9 +1,9 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import Link from "next/link";
 import { forgotPassword, login, setPassword, type AuthState } from "@/app/actions/auth";
-import { Field, Notice } from "./form";
+import { Field, fieldClass, Notice } from "./form";
 
 const button = "btn-dark w-full disabled:opacity-60";
 const link = "text-sm font-medium text-brand hover:underline";
@@ -11,13 +11,38 @@ const empty: AuthState = {};
 
 export function LoginForm() {
   const [state, action, pending] = useActionState(login, empty);
+  const [show, setShow] = useState(false);
   return (
-    <form action={action} className="grid gap-4">
+    <form action={action} className="grid gap-5">
       <Field id="email" label="Email" type="email" autoComplete="username" required defaultValue={state.email} />
-      <Field id="password" label="Password" type="password" autoComplete="current-password" required />
+      <div>
+        <div className="mb-1.5 flex items-center justify-between gap-4">
+          <label htmlFor="password" className="text-sm font-medium text-ink">Password</label>
+          <Link href="/forgot-password" className={link}>Forgot password?</Link>
+        </div>
+        <div className="relative">
+          <input
+            id="password"
+            name="password"
+            type={show ? "text" : "password"}
+            autoComplete="current-password"
+            required
+            className={`${fieldClass} pr-18`}
+          />
+          <button
+            type="button"
+            onClick={() => setShow(!show)}
+            aria-label={show ? "Hide password" : "Show password"}
+            className="absolute inset-y-0 right-0 rounded-md px-4 text-sm font-medium text-muted hover:text-ink"
+          >
+            {show ? "Hide" : "Show"}
+          </button>
+        </div>
+      </div>
       <Notice error={state.error} />
-      <button disabled={pending} className={button}>{pending ? "Signing in…" : "Login"}</button>
-      <Link href="/forgot-password" className={`${link} text-center`}>Forgot password?</Link>
+      <button disabled={pending} className="btn-primary mt-1 w-full !py-3.5 !font-semibold disabled:opacity-60">
+        {pending ? "Signing in…" : "Login"}
+      </button>
     </form>
   );
 }

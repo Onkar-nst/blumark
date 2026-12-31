@@ -1,11 +1,12 @@
 "use client";
 
 import { useActionState } from "react";
-import { addMember, updateMember, type TeamState } from "@/app/actions/team";
+import { addMember, updateMember } from "@/app/actions/team";
+import type { FormState } from "@/lib/portal/accounts";
 import { roleLabels, roleNotes, staffRoles, type Role } from "@/lib/portal/roles";
 import { Field, fieldClass, Notice } from "./form";
 
-const empty: TeamState = {};
+const empty: FormState = {};
 const small = "btn-outline !px-3 !py-2 !text-sm disabled:opacity-60";
 
 const options = staffRoles.map((r) => <option key={r} value={r}>{roleLabels[r]}</option>);
@@ -26,12 +27,12 @@ export function AddMemberForm() {
           </select>
         </div>
       </div>
-      <ul className="mt-4 grid gap-1 text-sm text-muted">
-        {staffRoles.map((r) => <li key={r}><span className="font-medium text-ink">{roleLabels[r]}:</span> {roleNotes[r]}</li>)}
+      <ul className="mt-5 grid gap-x-6 gap-y-4 border-t border-line pt-5 text-sm text-muted sm:grid-cols-2 xl:grid-cols-4">
+        {staffRoles.map((r) => <li key={r}><span className="mb-0.5 block font-semibold text-ink">{roleLabels[r]}</span>{roleNotes[r]}</li>)}
       </ul>
       <div className="mt-5 grid gap-4">
         <Notice {...state} />
-        <button disabled={pending} className="btn-dark justify-self-start disabled:opacity-60">
+        <button disabled={pending} className="btn-primary !font-semibold sm:justify-self-start disabled:opacity-60">
           {pending ? "Adding…" : "Add and send login email"}
         </button>
       </div>
