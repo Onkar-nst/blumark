@@ -9,10 +9,10 @@ import { listingProducts } from "@/lib/listingProducts";
 export const metadata: Metadata = {
   title: "Products",
   description:
-    "Pallet trucks, manual & electric stackers, order pickers and scissor type work platforms from Blumark Industries.",
+    "Forklifts, pallet trucks, manual & electric stackers, order pickers and scissor type work platforms from Blumark Industries.",
 };
 
-async function CatalogFromParams({ searchParams }: { searchParams: PageProps<"/services">["searchParams"] }) {
+async function CatalogFromParams({ searchParams }: { searchParams: PageProps<"/products">["searchParams"] }) {
   const [sp, { categories, products }] = await Promise.all([searchParams, getCatalog()]);
   const defaultCategory = categories[0]?.id ?? "forklifts";
   const category =
@@ -27,7 +27,7 @@ async function CatalogFromParams({ searchParams }: { searchParams: PageProps<"/s
   return <Catalog key={category} categories={categories} products={listingProducts(products)} initialCategory={category} />;
 }
 
-export default async function ServicesPage({ searchParams }: PageProps<"/services">) {
+export default async function ProductsPage({ searchParams }: PageProps<"/products">) {
   const { categories, products } = await getCatalog();
   const defaultCategory = categories[0]?.id ?? "forklifts";
 

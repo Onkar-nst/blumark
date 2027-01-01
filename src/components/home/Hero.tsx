@@ -39,7 +39,7 @@ export default function Hero() {
             across India.
           </p>
           <div className="mt-7 flex animate-rise flex-wrap gap-3 [animation-delay:200ms]">
-            <Link href="/services" className="btn-dark group !px-5 !py-3">
+            <Link href="/products" className="btn-dark group !px-5 !py-3">
               Explore products
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
             </Link>

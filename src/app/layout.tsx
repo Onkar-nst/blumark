@@ -12,11 +12,11 @@ const condensed = Barlow_Condensed({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.blumarkindustries.in"),
   title: {
-    default: "Blumark Industries | Pallet Trucks, Stackers & Lifting Equipment",
+    default: "Blumark Industries | Forklifts, Pallet Trucks & Stackers",
     template: "%s | Blumark Industries",
   },
   description:
-    "Pallet trucks, manual & electric stackers, order pickers and scissor work platforms. Based in Mumbai, supplying across India.",
+    "Forklifts, pallet trucks, manual & electric stackers, order pickers and scissor work platforms. Based in Mumbai, supplying across India.",
   openGraph: {
     type: "website",
     siteName: "Blumark Industries",

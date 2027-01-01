@@ -72,7 +72,7 @@ Redeploy once after adding the environment variable.
 | `name` | Yes | Full category name shown on headings & filters. |
 | `short` | No | Short label for mobile tabs & footer. Defaults to `name`. |
 | `tagline` | No | One-line summary shown on the Home page card. |
-| `description` | No | Paragraph shown at the top of the category on `/services`. |
+| `description` | No | Paragraph shown at the top of the category on `/products`. |
 | `cover_image` | No | Main category photo (Google Drive link or `/images/...` path). |
 | `cutout_image` | No | Category tile image on the Home page (Google Drive link or `/images/...`). |
 | `features` | No | One item per line (`Alt+Enter` / `Cmd+Enter` inside the cell). |

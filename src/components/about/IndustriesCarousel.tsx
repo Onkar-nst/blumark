@@ -49,7 +49,7 @@ function Card({ ind, copy }: { ind: (typeof industries)[number]; copy: boolean }
           <div className="overflow-hidden">
             <p className="pt-3 text-[15px] leading-relaxed text-white/80">{ind.text}</p>
             <Link
-              href="/services"
+              href="/products"
               tabIndex={copy ? -1 : undefined}
               className="mt-4 inline-flex items-center gap-2 text-sm font-semibold tracking-[0.08em] text-signal uppercase hover:text-white"
             >

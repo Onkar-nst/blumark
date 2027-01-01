@@ -13,14 +13,16 @@ const nextConfig: NextConfig = {
   },
   // Keep links to the old Wix site working
   async redirects() {
-    const to = (category: string) => `/services?category=${category}`;
+    const to = (category: string) => `/products?category=${category}`;
     return [
       { source: "/services-5", destination: to("pallet-trucks"), permanent: true },
       { source: "/stacker", destination: to("stackers"), permanent: true },
       { source: "/lift-tables-and-access-lift", destination: to("order-pickers"), permanent: true },
       { source: "/scissor-type-platform", destination: to("scissor-platforms"), permanent: true },
+      // The product range used to live at /services (any ?category= is carried over)
+      { source: "/services", destination: "/products", permanent: true },
       // The catalogue page was retired; send old links to the product range
-      { source: "/catalogue", destination: "/services", permanent: true },
+      { source: "/catalogue", destination: "/products", permanent: true },
     ];
   },
   turbopack: {

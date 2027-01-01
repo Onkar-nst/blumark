@@ -7,7 +7,7 @@ import { getCatalog } from "@/lib/catalog";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: "Contact Us",
   description:
     "Get in touch with Blumark Industries, Kandivli (W), Mumbai. Call +91 7304935736 or email sales@blumarkindustries.in for quotes on material handling equipment.",
 };

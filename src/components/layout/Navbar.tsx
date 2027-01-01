@@ -21,7 +21,7 @@ export default function Navbar() {
   const isActive = (href: string) =>
     href === "/"
       ? pathname === "/"
-      : pathname.startsWith(href) || (href === "/services" && pathname.startsWith("/products"));
+      : pathname.startsWith(href);
 
   return (
     <header className="sticky top-0 z-40 border-b border-line/70 bg-white/90 backdrop-blur-md">

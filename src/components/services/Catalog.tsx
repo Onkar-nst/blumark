@@ -104,7 +104,7 @@ export default function Catalog({
             </p>
             {compact && cat && all.length > list.length && (
               <Link
-                href={`/services?category=${cat.id}`}
+                href={`/products?category=${cat.id}`}
                 className="group flex items-center gap-1.5 text-sm font-medium text-brand hover:text-ink"
               >
                 See all {all.length}

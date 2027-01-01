@@ -18,7 +18,7 @@ export default async function CategoryShowcase() {
     <section className="container-x py-8 sm:py-12">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <SectionHeading eyebrow="Products" title="Explore our core product range." />
-        <Link href="/services" className="btn-outline group shrink-0">
+        <Link href="/products" className="btn-outline group shrink-0">
           View all products
           <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
         </Link>
@@ -30,7 +30,7 @@ export default async function CategoryShowcase() {
           return (
             <Link
               key={c.id}
-              href={`/services?category=${c.id}`}
+              href={`/products?category=${c.id}`}
               className="group relative flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-xl bg-ink text-white sm:aspect-[5/4] md:aspect-[4/5] lg:aspect-[5/4]"
             >
               <Image

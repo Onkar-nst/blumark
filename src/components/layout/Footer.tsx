@@ -34,7 +34,7 @@ export default async function Footer() {
           <ul className="mt-4 space-y-2.5">
             {categories.map((c) => (
               <li key={c.id}>
-                <Link href={`/services?category=${c.id}`} className="hover:text-white">{c.short}</Link>
+                <Link href={`/products?category=${c.id}`} className="hover:text-white">{c.short}</Link>
               </li>
             ))}
           </ul>

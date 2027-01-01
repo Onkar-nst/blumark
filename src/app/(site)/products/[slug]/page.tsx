@@ -86,9 +86,9 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
         <nav aria-label="Breadcrumb" className="container-x flex flex-wrap items-center gap-1 py-4 text-sm text-muted">
           <Link href="/" className="hover:text-ink">Home</Link>
           <ChevronRight className="size-3.5" />
-          <Link href="/services" className="hover:text-ink">Products</Link>
+          <Link href="/products" className="hover:text-ink">Products</Link>
           <ChevronRight className="size-3.5" />
-          <Link href={`/services?category=${cat.id}`} className="hover:text-ink">{cat.short}</Link>
+          <Link href={`/products?category=${cat.id}`} className="hover:text-ink">{cat.short}</Link>
           <ChevronRight className="size-3.5" />
           <span className="text-ink">{p.name}</span>
         </nav>
@@ -272,7 +272,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
           <div className="container-x">
             <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
               <SectionHeading eyebrow={cat.short} title="More in this range." />
-              <Link href={`/services?category=${cat.id}`} className="btn-outline shrink-0">
+              <Link href={`/products?category=${cat.id}`} className="btn-outline shrink-0">
                 View all {siblings.length}
               </Link>
             </div>

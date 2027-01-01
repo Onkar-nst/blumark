@@ -7,7 +7,7 @@ const services = [
     icon: ShoppingCart,
     title: "Buy",
     text: "New forklifts and warehouse equipment from 1.5 T to 20 T, built to your specifications, inspected before dispatch and delivered across India, so you get the right machine for your operation.",
-    href: "/services",
+    href: "/products",
     link: "See products",
   },
   {
