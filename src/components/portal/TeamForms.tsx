@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import { addMember, updateMember } from "@/app/actions/team";
-import type { FormState } from "@/lib/portal/accounts";
+import type { FormState } from "@/lib/portal/input";
 import { roleLabels, roleNotes, staffRoles, type Role } from "@/lib/portal/roles";
 import { Field, fieldClass, Notice } from "./form";
 

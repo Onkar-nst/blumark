@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import type { Profile } from "@/lib/portal/session";
 import PortalHeader from "./PortalHeader";
 
@@ -8,6 +10,7 @@ export default function PortalPage({
   title,
   text,
   photo = false,
+  back,
   children,
 }: {
   profile: Profile;
@@ -15,6 +18,8 @@ export default function PortalPage({
   text: string;
   /** Show the title on a wide photo, for the first page after login. */
   photo?: boolean;
+  /** Link above the title, back to the list. */
+  back?: { href: string; label: string };
   children?: ReactNode;
 }) {
   return (
@@ -32,7 +37,12 @@ export default function PortalPage({
             </div>
           ) : (
             <>
-              <h1 className="text-4xl leading-none text-ink sm:text-5xl">{title}</h1>
+              {back && (
+                <Link href={back.href} className="mb-4 inline-flex items-center gap-2 text-sm font-medium text-muted hover:text-ink">
+                  <ArrowLeft className="size-4" aria-hidden /> {back.label}
+                </Link>
+              )}
+              <h1 className="text-4xl leading-none break-words text-ink sm:text-5xl">{title}</h1>
               <p className="mt-3 max-w-2xl text-muted">{text}</p>
             </>
           )}

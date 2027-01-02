@@ -1,7 +1,8 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { changeAccount, createAccount, emailLogin, findAccount, type FormState } from "@/lib/portal/accounts";
+import { changeAccount, createAccount, emailLogin, findAccount } from "@/lib/portal/accounts";
+import type { FormState } from "@/lib/portal/input";
 import { isStaffRole, staffRoles } from "@/lib/portal/roles";
 import { requireStaff } from "@/lib/portal/session";
 

@@ -1,15 +1,18 @@
 import "server-only";
 import { sendPasswordLink } from "./access-email";
+import { text, type FormState } from "./input";
 import type { Role } from "./roles";
 import type { Profile } from "./session";
 import { adminClient } from "./supabase";
 
-export type FormState = { error?: string; message?: string };
-
 /** Creates a login and emails it. Check the signed-in person's role before calling. */
-export async function createAccount(form: FormData, role: Role): Promise<FormState> {
-  const full_name = String(form.get("name") ?? "").trim().slice(0, 120);
-  const email = String(form.get("email") ?? "").trim().toLowerCase().slice(0, 200);
+export async function createAccount(
+  form: FormData,
+  role: Role,
+  details: { phone?: string; address?: string } = {},
+): Promise<FormState> {
+  const full_name = text(form, "name", 120);
+  const email = text(form, "email", 200).toLowerCase();
   if (!full_name) return { error: "Enter a name." };
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { error: "Enter a valid email address." };
 
@@ -20,7 +23,7 @@ export async function createAccount(form: FormData, role: Role): Promise<FormSta
     console.error("[createAccount]", created.error.message);
     return { error: "The account could not be created. Please try again." };
   }
-  const added = await admin.from("profiles").insert({ id: created.data.user.id, email, full_name, role });
+  const added = await admin.from("profiles").insert({ id: created.data.user.id, email, full_name, role, ...details });
   if (added.error) {
     await admin.auth.admin.deleteUser(created.data.user.id);
     console.error("[createAccount]", added.error.message);
@@ -57,7 +60,7 @@ export async function emailLogin(person: Profile): Promise<FormState> {
   return { message: "Login email sent." };
 }
 
-export async function changeAccount(id: string, change: Partial<Pick<Profile, "role" | "active">>): Promise<FormState> {
+export async function changeAccount(id: string, change: Partial<Pick<Profile, "role" | "active" | "full_name"> & { phone: string; address: string }>): Promise<FormState> {
   const { error } = await adminClient().from("profiles").update(change).eq("id", id);
   if (error) {
     console.error("[changeAccount]", error.message);

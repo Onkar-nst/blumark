@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Boxes, Users, UsersRound, type LucideIcon } from "lucide-react";
+import { ArrowRight, Boxes, Forklift, Users, UsersRound, type LucideIcon } from "lucide-react";
 import PortalPage from "@/components/portal/PortalPage";
 import { can, roleLabels, type Permission } from "@/lib/portal/roles";
 import { requireStaff } from "@/lib/portal/session";
@@ -10,7 +10,8 @@ export const metadata: Metadata = { title: "Admin" };
 
 const areas: { href: string; title: string; text: string; permission: Permission; icon: LucideIcon }[] = [
   { href: "/admin/customers", title: "Customers", text: "Customer logins, sold machines and warranty", permission: "customers.view", icon: Users },
-  { href: "/admin/inventory", title: "Inventory", text: "Spare parts, stock and the products they fit", permission: "inventory.view", icon: Boxes },
+  { href: "/admin/machines", title: "Machines", text: "Machine models you sell", permission: "inventory.view", icon: Forklift },
+  { href: "/admin/inventory", title: "Inventory", text: "Spare parts, stock and the machines they fit", permission: "inventory.view", icon: Boxes },
   { href: "/admin/team", title: "Team", text: "Team members and their roles", permission: "team.manage", icon: UsersRound },
 ];
 

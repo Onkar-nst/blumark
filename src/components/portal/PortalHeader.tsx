@@ -14,6 +14,7 @@ export default function PortalHeader({ profile }: { profile: Profile }) {
   else {
     items.push({ href: "/admin", label: "Overview", icon: "overview" });
     if (can(role, "customers.view")) items.push({ href: "/admin/customers", label: "Customers", icon: "customers" });
+    if (can(role, "inventory.view")) items.push({ href: "/admin/machines", label: "Machines", icon: "machines" });
     if (can(role, "inventory.view")) items.push({ href: "/admin/inventory", label: "Inventory", icon: "inventory" });
     if (can(role, "team.manage")) items.push({ href: "/admin/team", label: "Team", icon: "team" });
   }
