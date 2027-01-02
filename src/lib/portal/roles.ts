@@ -23,6 +23,8 @@ const permissions = {
   "customers.manage": ["super_admin", "sales"],
   "inventory.view": ["super_admin", "inventory", "viewer"],
   "inventory.manage": ["super_admin", "inventory"],
+  "requests.view": ["super_admin", "sales", "inventory", "viewer"],
+  "requests.manage": ["super_admin", "sales", "inventory"],
 } satisfies Record<string, Role[]>;
 export type Permission = keyof typeof permissions;
 
