@@ -13,7 +13,7 @@ import { adminClient } from "@/lib/portal/supabase";
 export const instant = false;
 export const metadata: Metadata = { title: "Inventory" };
 
-const filters = { all: "All stock", low: "Low stock", out: "Out of stock", in: "In stock" };
+const filters = { all: "All stock", restock: "Needs restocking", low: "Low stock", out: "Out of stock", in: "In stock" };
 
 export default async function InventoryPage({ searchParams }: PageProps<"/admin/inventory">) {
   const profile = await requireStaff("inventory.view");
@@ -23,12 +23,13 @@ export default async function InventoryPage({ searchParams }: PageProps<"/admin/
   let query = adminClient().from("parts").select("id, part_no, name, stock, low_at, stock_status, active");
   if (q) query = query.or(search(q, ["name", "part_no"]));
   if (show === "low" || show === "out" || show === "in") query = query.eq("stock_status", show);
+  if (show === "restock") query = query.in("stock_status", ["low", "out"]).eq("active", true);
   const parts = await rows<Part[]>(query.order("name").order("part_no").limit(LIST_MAX));
   return (
     <PortalPage profile={profile} title="Inventory" text="Spare parts, their stock and the machines they fit.">
       <div className="grid gap-4">
         {can(profile.role, "inventory.manage") && (
-          <Fold title="Add a spare part">
+          <Fold title="Add a spare part" open={params.add === "1"}>
             <ActionForm action={addPart} button="Add spare part">
               <div className="grid gap-4 md:grid-cols-2">
                 <Field id="part_no" label="Part number" maxLength={80} required />

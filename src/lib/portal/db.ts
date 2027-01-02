@@ -5,6 +5,9 @@ export type Product = { id: string; name: string; category: string; active: bool
 export type StockStatus = "in" | "low" | "out";
 export type Part = { id: string; part_no: string; name: string; stock: number; low_at: number; stock_status: StockStatus; active: boolean };
 
+export const requestStatus = { new: "New", in_progress: "In progress", done: "Completed", cancelled: "Cancelled" };
+export type RequestStatus = keyof typeof requestStatus;
+
 /** Result rows, or an error that stops the page. */
 export async function rows<T>(query: PromiseLike<{ data: unknown; error: { message: string } | null }>): Promise<T> {
   const { data, error } = await query;

@@ -10,12 +10,15 @@ import PortalNav, { type NavItem } from "./PortalNav";
 export default function PortalHeader({ profile }: { profile: Profile }) {
   const { role, full_name } = profile;
   const items: NavItem[] = [];
-  if (role === "customer") items.push({ href: "/account", label: "My machines", icon: "machines" });
-  else {
+  if (role === "customer") {
+    items.push({ href: "/account", label: "My machines", icon: "machines", under: "/account/machines/" });
+    items.push({ href: "/account/requests", label: "My requests", icon: "requests" });
+  } else {
     items.push({ href: "/admin", label: "Overview", icon: "overview" });
-    if (can(role, "customers.view")) items.push({ href: "/admin/customers", label: "Customers", icon: "customers" });
+    if (can(role, "customers.view")) items.push({ href: "/admin/customers", label: "Customers", icon: "customers", under: "/admin/customers/" });
     if (can(role, "inventory.view")) items.push({ href: "/admin/machines", label: "Machines", icon: "machines" });
-    if (can(role, "inventory.view")) items.push({ href: "/admin/inventory", label: "Inventory", icon: "inventory" });
+    if (can(role, "inventory.view")) items.push({ href: "/admin/inventory", label: "Inventory", icon: "inventory", under: "/admin/inventory/" });
+    if (can(role, "requests.view")) items.push({ href: "/admin/requests", label: "Requests", icon: "requests" });
     if (can(role, "team.manage")) items.push({ href: "/admin/team", label: "Team", icon: "team" });
   }
   return (

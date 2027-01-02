@@ -19,7 +19,8 @@ type Row = Profile & { phone: string; machines: [{ count: number }] };
 
 export default async function CustomersPage({ searchParams }: PageProps<"/admin/customers">) {
   const profile = await requireStaff("customers.view");
-  const q = String((await searchParams).q ?? "").trim();
+  const params = await searchParams;
+  const q = String(params.q ?? "").trim();
   let query = adminClient()
     .from("profiles")
     .select("id, email, full_name, role, active, phone, machines:sold_machines!customer_id(count)")
@@ -30,7 +31,7 @@ export default async function CustomersPage({ searchParams }: PageProps<"/admin/
     <PortalPage profile={profile} title="Customers" text="Customer logins, the machines they bought and their warranty.">
       <div className="grid gap-4">
         {can(profile.role, "customers.manage") && (
-          <Fold title="Add a customer">
+          <Fold title="Add a customer" open={params.add === "1"}>
             <ActionForm action={addCustomer} button="Add and send login email" clear>
               <div className="grid gap-4 md:grid-cols-3">
                 <Field id="name" label="Customer or company name" maxLength={120} required />

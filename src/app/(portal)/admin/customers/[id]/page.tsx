@@ -6,8 +6,8 @@ import ActionForm from "@/components/portal/ActionForm";
 import { CustomerControls } from "@/components/portal/CustomerForms";
 import { Field, fieldClass } from "@/components/portal/form";
 import PortalPage from "@/components/portal/PortalPage";
-import { Area, Badge, Card, Empty, Fold } from "@/components/portal/ui";
-import { showDate, today, underWarranty } from "@/lib/portal/dates";
+import { Area, Badge, Card, Empty, Fold, saleText, WarrantyBadge } from "@/components/portal/ui";
+import { today } from "@/lib/portal/dates";
 import { allProducts, isId, rows, type Product } from "@/lib/portal/db";
 import { can } from "@/lib/portal/roles";
 import { requireStaff, type Profile } from "@/lib/portal/session";
@@ -118,18 +118,9 @@ export default async function CustomerPage({ params }: PageProps<"/admin/custome
                 <h3 className="text-lg font-semibold break-words text-ink">{m.product.name}</h3>
                 <p className="mt-0.5 text-sm break-all text-muted">Serial number {m.serial_no}</p>
               </div>
-              {m.warranty_until === null ? (
-                <Badge tone="grey">No warranty</Badge>
-              ) : underWarranty(m.warranty_until, now) ? (
-                <Badge tone="green">Under warranty</Badge>
-              ) : (
-                <Badge tone="red">Warranty ended</Badge>
-              )}
+              <WarrantyBadge until={m.warranty_until} now={now} />
             </div>
-            <p className="mt-3 text-sm text-ink">
-              Sold on {showDate(m.sold_on)}
-              {m.warranty_until && `. Warranty until ${showDate(m.warranty_until)}`}
-            </p>
+            <p className="mt-3 text-sm text-ink">{saleText(m.sold_on, m.warranty_until)}</p>
             {m.notes && <p className="mt-2 text-sm whitespace-pre-line text-muted">{m.notes}</p>}
             {manage && (
               <details className="mt-4 border-t border-line pt-4">

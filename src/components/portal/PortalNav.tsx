@@ -2,18 +2,18 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Boxes, Forklift, LayoutDashboard, Users, UsersRound } from "lucide-react";
+import { Boxes, ClipboardList, Forklift, LayoutDashboard, Users, UsersRound } from "lucide-react";
 
-const icons = { overview: LayoutDashboard, customers: Users, inventory: Boxes, team: UsersRound, machines: Forklift };
-export type NavItem = { href: string; label: string; icon: keyof typeof icons };
+const icons = { overview: LayoutDashboard, customers: Users, inventory: Boxes, team: UsersRound, machines: Forklift, requests: ClipboardList };
+export type NavItem = { href: string; label: string; icon: keyof typeof icons; /** Pages below this path belong to the item too. */ under?: string };
 
 export default function PortalNav({ items }: { items: NavItem[] }) {
   const path = usePathname();
   return (
-    <nav aria-label="Portal" className="no-scrollbar order-3 -mx-4 flex w-[calc(100%+2rem)] sm:gap-1 overflow-x-auto px-4 lg:order-2 lg:mx-0 lg:mt-6 lg:w-full lg:flex-col lg:px-0">
-      {items.map(({ href, label, icon }) => {
+    <nav aria-label="Portal" className="order-3 flex w-full flex-wrap gap-1 max-sm:-mx-2 lg:order-2 lg:mt-6 lg:flex-col lg:flex-nowrap">
+      {items.map(({ href, label, icon, under }) => {
         const Icon = icons[icon];
-        const current = path === href || (href !== "/admin" && path.startsWith(`${href}/`));
+        const current = path === href || (under !== undefined && path.startsWith(under));
         return (
           <Link
             key={href}
